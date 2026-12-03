@@ -1,11 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Сказка Востока — гранат">
-  <rect width="64" height="64" rx="14" fill="#0F2E27"/>
-  <path d="M39 23Q40.5 9 50 9Q49 21 39 23Z" fill="#7E9B6A"/>
-  <path d="M40 22Q44.5 13 48.6 10.6" stroke="#0F2E27" stroke-width=".9" fill="none" stroke-linecap="round"/>
-  <path d="M24 29 26 15.5 32 21 38 15.5 40 29Z" fill="#E2CB96"/>
-  <circle cx="32" cy="41" r="16" fill="#AA1A30"/>
-  <ellipse cx="27.5" cy="36" rx="5.5" ry="5" fill="#D25064" opacity=".35"/>
-  <circle cx="37.5" cy="41" r="1.7" fill="#E2CB96"/>
-  <circle cx="41" cy="47" r="1.4" fill="#E2CB96"/>
-  <circle cx="33.5" cy="49" r="1.2" fill="#E2CB96"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <rect width="48" height="48" rx="10" fill="#0F2E27"/>
+  <g fill="none" stroke="#E2CB96" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M24 15.5c7.2 0 12.2 5.2 12.2 11.8 0 6.7-5.4 11.6-12.2 11.6s-12.2-4.9-12.2-11.6c0-6.6 5-11.8 12.2-11.8Z" fill="#A6182F" stroke="none"/>
+    <path d="M18.2 15.6 20.6 9l3.4 4L27.4 9l2.4 6.6" fill="#A6182F" stroke="none"/>
+    <path d="M29.6 11.6c3.5-1.5 6.4.3 7 2.8-3.4 1.6-6.3.2-7-2.8Z" fill="#C29B43" stroke="none"/>
+  </g>
 </svg>
