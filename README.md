@@ -12,6 +12,8 @@ assets/js/app.js        МЕНЮ (массив данных), категории
 assets/img/menu/*.webp  карточки блюд 3:4
 assets/img/hero.webp    главный кадр (арка)
 assets/img/signature.webp  фото для блока «фирменное блюдо»
+assets/img/about.webp   восточный чайник в блоке «О кафе» — сток CC0 (Rawpixel, через Openverse),
+                        не фото кафе: заменить на свою съёмку, когда будет
 assets/img/favicon.svg
 ```
 
