@@ -326,7 +326,7 @@ $('#bookingForm').addEventListener('submit', e => {
     `Заявка с сайта «Сказка Востока»\n\n` +
     `Имя: ${name}\nТелефон: ${phone}\n` +
     (f.date.value ? `Дата: ${f.date.value.split('-').reverse().join('.')}\n` : '') +
-    `Время: ${f.time.value || '—'}\nГостей: ${f.guests.value}\nПовод: ${f.occ.value}` +
+    `Время: ${f.time.value || '—'}\nГостей: ${f.guests.value}\nПовод: ${f.occ.value}\nПосадка: ${f.seat.value}` +
     (f.note.value.trim() ? `\nПожелания: ${f.note.value.trim()}` : '');
   window.open(waLink(text), '_blank');
   modal.classList.add('is-sent');

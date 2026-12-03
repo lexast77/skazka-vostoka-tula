@@ -361,6 +361,28 @@ h2 em,h1 em,h3 em{font-style:italic;color:var(--pom)}
 .format h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;line-height:1.15}
 .format p{font-size:12.5px;line-height:1.6;color:var(--muted);margin-top:8px}
 
+
+.halls-info{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  margin-top:42px;border-top:1px solid rgba(24,36,32,.18);
+}
+.halls-info__item{padding:28px 30px 0 0}
+.halls-info__item+.halls-info__item{padding-left:30px;border-left:1px solid rgba(24,36,32,.12)}
+.halls-info__num{
+  display:block;font-family:'Cormorant Garamond',serif;
+  font-size:clamp(44px,4.6vw,64px);font-weight:600;line-height:.86;
+  letter-spacing:-.02em;color:var(--pom);
+}
+.halls-info__item b{
+  display:block;margin-top:12px;font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;font-weight:800;color:var(--ink);
+}
+.halls-info__item p{font-size:12.5px;line-height:1.6;color:var(--muted);margin-top:8px;max-width:32ch}
+@media (max-width:900px){
+  .halls-info{grid-template-columns:1fr;border-top:0}
+  .halls-info__item{padding:22px 0;border-top:1px solid rgba(24,36,32,.14)}
+  .halls-info__item+.halls-info__item{padding-left:0;border-left:0}
+}
 .banquet__cta{
   margin-top:34px;border-radius:22px;background:var(--green);color:var(--cream);
   padding:clamp(26px,4vw,44px);display:flex;align-items:center;justify-content:space-between;
