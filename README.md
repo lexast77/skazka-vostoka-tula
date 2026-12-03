@@ -13,8 +13,8 @@ assets/img/menu/*.webp  карточки блюд 3:4
 assets/img/hero.webp    главный кадр (арка)
 assets/img/signature.webp  фото для блока «фирменное блюдо»
 assets/img/about.webp     восточный чайник с чашкой в блоке «О кафе» — сток CC0 (Rawpixel/Openverse)
-assets/img/about-2.webp   стакан горячего чая (малая картинка коллажа) — сток CC0 (Rawpixel/Openverse)
-                          оба не являются съёмкой кафе: заменить на свои фото, когда будут
+assets/img/about-2.webp   азербайджанские сладости (малая картинка коллажа) — фото бренда,
+                          то же блюдо, что в меню (другой кроп)
 assets/img/favicon.svg
 ```
 
