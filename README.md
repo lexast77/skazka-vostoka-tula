@@ -96,10 +96,22 @@ assets/img/favicon.svg
   ковровый ромб в паттерне тёмных секций, бегущая строка с блюдами.
 - Иконки — inline-SVG линиями 1.5px, без эмодзи.
 
-## Деплой
+## Публикация
+
+Сайт живёт на GitHub Pages:
+**https://lexast77.github.io/skazka-vostoka-tula/**
+Репозиторий: https://github.com/lexast77/skazka-vostoka-tula
+
+Обновление после правок:
 
 ```bash
-netlify deploy --dir "I:\HERMES\skazka-vostoka-tula" --prod --allow-anonymous
+cd I:\HERMES\skazka-vostoka-tula
+git add -A
+git commit -m "правки"
+git push
 ```
 
-Анонимный деплой живёт 60 минут до подтверждения (claim) — команда выдаётся в выводе CLI.
+Pages пересобирается автоматически за 1–2 минуты. Правки в `index.html`, `assets/` — обычный `git push`.
+
+Альтернатива без аккаунта — `netlify deploy --dir … --prod --allow-anonymous`: живёт 60 минут,
+токен подтверждения CLI не показывает, годится только для быстрого превью.
