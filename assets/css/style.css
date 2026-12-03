@@ -313,6 +313,15 @@ h2 em,h1 em,h3 em{font-style:italic;color:var(--pom)}
 .menu__note svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--gold)}
 .menu__empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
 
+
+/* категории меню: на телефоне переносятся строками, без горизонтальной прокрутки */
+@media (max-width:900px){
+  .tabs{flex-wrap:wrap;overflow:visible;gap:8px;margin-top:30px;padding-bottom:0}
+  .tab{padding:10px 16px;font-size:12.5px;letter-spacing:.01em}
+}
+@media (max-width:420px){
+  .tab{padding:9px 13px;font-size:12px}
+}
 /* ---------- фирменное ---------- */
 .signature{
   background:var(--green);color:var(--cream);position:relative;overflow:hidden;
@@ -596,6 +605,7 @@ h2 em,h1 em,h3 em{font-style:italic;color:var(--pom)}
   .hero__actions .btn{flex:1 1 auto}
   .features{grid-template-columns:1fr}
   .dishes{grid-template-columns:repeat(2,1fr);gap:24px 14px}
+  .tabs{overflow:visible}
   .card__name{font-size:17px}
   .card__desc{display:none}
   .card__add{width:38px;height:38px;right:9px;bottom:9px}
