@@ -8,104 +8,141 @@ const PHONE_PRETTY = '+7 905 621-62-77';
 
 /* ------------------------------ МЕНЮ ---------------------------------- */
 const CATS = [
-  { id: 'az',    label: 'Азербайджанская кухня' },
-  { id: 'mangal',label: 'Мангал' },
-  { id: 'sup',   label: 'Супы' },
-  { id: 'zak',   label: 'Закуски и салаты' },
-  { id: 'chai',  label: 'Чай и сладости' }
+  { id: 'az',     label: 'Азербайджанская кухня' },
+  { id: 'mangal', label: 'Мангал' },
+  { id: 'zak',    label: 'Закуски и салаты' },
+  { id: 'sup',    label: 'Супы' },
+  { id: 'chai',   label: 'Чай и напитки' },
+  { id: 'sweet',  label: 'Десерты' }
 ];
 
 const MENU = [
-  /* ---- Азербайджанская кухня ---- */
-  { id:'dolma', cat:'az', name:'Долма из виноградных листьев', weight:'250 г', price:460,
-    desc:'Баранина, рис и травы в молодых виноградных листьях. Подаём со сметаной.' },
-  { id:'kutab_myaso', cat:'az', name:'Кутаб с мясом', weight:'100 г', price:150,
-    desc:'Тонкое тесто на садже, внутри — баранина с луком и гранатом.' },
-  { id:'kutab_zelen', cat:'az', name:'Кутаб с зеленью и сыром', weight:'100 г', price:150,
-    desc:'Зелень, сыр и капля масла. Съедается быстрее, чем успевают принести.' },
-  { id:'plov_az', cat:'az', name:'Плов по-азербайджански', weight:'75/300 г', price:400,
-    desc:'Рис, баранина, жёлтая морковь и целая головка чеснока.' },
-  { id:'piti', cat:'az', name:'Пити', weight:'75/300 г', price:640, badge:'в горшочке',
-    desc:'Баранина с нутом в глиняном горшке. Сначала бульон, потом мясо.' },
-  { id:'hinkali', cat:'az', name:'Хинкали', weight:'400 г', price:460,
-    desc:'Сочные, с бульоном внутри. Есть аккуратно — или как получится.' },
-  { id:'syuzma', cat:'az', name:'Сюзьма-хингал', weight:'150/300 г', price:670,
-    desc:'Тесто, сюзьма и жареный лук. Просто, сытно, по-домашнему.' },
-  { id:'zharkoe', cat:'az', name:'Жаркое по-азербайджански', weight:'240 г', price:670,
-    desc:'Мясо и овощи, томлённые в казане до мягкости.' },
-  { id:'buglama', cat:'az', name:'Буглама из говядины', weight:'100/350 г', price:640,
-    desc:'Мясо с луком и зеленью на пару — вкус без спешки.' },
-
-{ id:'sadzh_telyatina', cat:'az', name:'Садж-кебаб из телятины', weight:'340/300 г', price:1850, badge:'на 2–3 персоны',
-    desc:'Телятина, овощи и картофель на раскалённом садже. Ставим на стол целиком.' },
-  { id:'sadzh_baranina', cat:'az', name:'Садж-кебаб из баранины', weight:'340/300 г', price:1430, badge:'на 2–3 персоны',
-    desc:'Баранина с баклажанами и перцем — дым, сок и лепёшка рядом.' },
-  { id:'sadzh_kurica', cat:'az', name:'Садж-кебаб из курицы', weight:'340/300 г', price:990,
-    desc:'Курица, овощи и специи на садже — лёгкий вариант большого блюда.' },
-
-  /* ---- Мангал ---- */
-  { id:'shashlyk_baranina', cat:'mangal', name:'Шашлык из баранины', weight:'150 г', price:540,
-    desc:'Мякоть молодого барашка, соль, зира и угли. Больше ничего не нужно.' },
-  { id:'shashlyk_korejka', cat:'mangal', name:'Шашлык из бараньей корейки', weight:'180 г', price:610,
-    desc:'Сочная корейка на кости, с луком и барбарисом.' },
-  { id:'shashlyk_telyatina', cat:'mangal', name:'Шашлык из телятины', weight:'150 г', price:740,
-    desc:'Маринад на кефире и луке делает своё дело: мясо тает.' },
-  { id:'shashlyk_kurica', cat:'mangal', name:'Шашлык из курицы', weight:'200 г', price:340,
-    desc:'Куриное бедро в пряном маринаде, с дымком.' },
-  { id:'lyulya_baranina', cat:'mangal', name:'Люля-кебаб из баранины', weight:'180 г', price:530,
-    desc:'Рубленая баранина с луком, вручную, на шампуре.' },
-  { id:'lyulya_telyatina', cat:'mangal', name:'Люля-кебаб из телятины', weight:'180 г', price:660,
-    desc:'Нежнее баранины, с зеленью и лепёшкой.' },
-  { id:'shashlyk_semga', cat:'mangal', name:'Шашлык из семги', weight:'200 г', price:1180,
-    desc:'Лосось на углях, с лимоном и свежей зеленью.' },
-  { id:'ovoshi_vertel', cat:'mangal', name:'Овощи на вертеле', weight:'200 г', price:330,
-    desc:'Баклажан, перец и помидор, обожжённые на огне.' },
-  { id:'assorti_hanski', cat:'mangal', name:'Ассорти шашлыков «по-Хански»', weight:'1000 г', price:3160, badge:'на компанию',
-    desc:'Всё лучшее с мангала на одной доске — на большую компанию.' },
-  { id:'kartofel_kurdyuk', cat:'mangal', name:'Картофель с курдюком', weight:'150 г', price:250,
-    desc:'Запечён в углях вместе с курдюком — золотистый и ароматный.' },
-  { id:'griby', cat:'mangal', name:'Грибы с курдюком', weight:'120 г', price:260,
-    desc:'Шампиньоны, запечённые с курдюком на огне.' },
-
-  /* ---- Супы ---- */
-  { id:'kyufta', cat:'sup', name:'Кюфта-бозбаш', weight:'150/250 г', price:560,
-    desc:'Большая тефтелина с рисом внутри, бульон с шафраном.' },
-  { id:'dyushbara', cat:'sup', name:'Дюшбара', weight:'250 г', price:290,
-    desc:'Мелкие пельмешки в крепком бульоне — согревают лучше всего.' },
-  { id:'dovga', cat:'sup', name:'Довга', weight:'250 г', price:290,
-    desc:'Кисломолочный суп с рисом и зеленью — летний и освежающий.' },
-  { id:'harcho', cat:'sup', name:'Харчо', weight:'300 г', price:300,
-    desc:'Острый суп с говядиной, рисом и грецким орехом.' },
-
-  /* ---- Закуски ---- */
-  { id:'dachnyj_buket', cat:'zak', name:'Азербайджанский дачный букет', weight:'600 г', price:810,
-    desc:'Овощи, зелень и редис — как на даче под Баку.' },
-  { id:'ovoshi_bakinskie', cat:'zak', name:'Овощи бакинские', weight:'250 г', price:380,
-    desc:'Свежие овощи с зеленью и луком.' },
-  { id:'baklazhany', cat:'zak', name:'Баклажаны с фетой и орехами', weight:'120 г', price:340,
-    desc:'Рулетики из баклажана с сыром и грецким орехом.' },
-  { id:'syrnoe_assorti', cat:'zak', name:'Кавказское сырное ассорти', weight:'200/40 г', price:580,
-    desc:'Сулугуни, брынза, чанах — с зеленью и лавашом.' },
-  { id:'solenya', cat:'zak', name:'Азербайджанские соленья', weight:'350 г', price:450,
-    desc:'Своя закрутка от шеф-повара: помидоры, огурцы, капуста.' },
-  { id:'hachapuri', cat:'zak', name:'Хачапури по-мегрельски', weight:'500 г', price:440,
-    desc:'Лепёшка с сыром внутри и снаружи — на двоих, если хватит сил.' },
-  { id:'zelen', cat:'zak', name:'Букет зелени', weight:'80 г', price:230,
-    desc:'Кинза, петрушка, тархун, базилик — к шашлыку и салатам.' },
-
-  /* ---- Чай и сладости ---- */
-  { id:'chaj_nabor', cat:'chai', name:'Чайный набор на 4 персоны', weight:'', price:750, badge:'по-бакински',
-    desc:'Армуды, чай с чабрецом и варенье из белой черешни.' },
-  { id:'varene', cat:'chai', name:'Варенье ассорти', weight:'100 г', price:200,
-    desc:'Белая черешня, грецкий орех, айва, кизил — к чаю.' },
-  { id:'sladosti', cat:'chai', name:'Азербайджанские сладости', weight:'60 г', price:170,
-    desc:'Пахлава, шекербура и мутаки — по кусочку к каждому чаю.' }
+  { id:"cezar-s-kuricey", cat:"zak", name:"Цезарь с курицей", weight:"200 гр", price:500 },
+  { id:"cezar-s-krevetkami", cat:"zak", name:"Цезарь с креветками", weight:"200 гр", price:650, desc:"Салат «Айсберг», креветки, белый хлеб, пармезан, чеснок, оливковое масло, лимонный сок" },
+  { id:"salat-vepaly", cat:"zak", name:"Салат вепалы", weight:"200 гр", price:500, desc:"Филе куриное, чернослив, огурцы, яйцо куриное, майонез, орех греческий" },
+  { id:"salat-stolichnyy", cat:"zak", name:"Салат столичный", weight:"200 гр", price:450, desc:"Филе куриное, яйцо, картошка, майонез, морковь, огурцы свежие, зеленый горошек" },
+  { id:"salat-yazykovyy", cat:"zak", name:"Салат языковый", weight:"200 гр", price:600, desc:"Яйцо, язык говяжий, зеленое яблоко, огурцы свежие, помидор черри, майонез" },
+  { id:"salat-choban", cat:"zak", name:"Салат чобан", weight:"100 / 200 гр", price:200, price2:400, desc:"Помидор, огурцы, лук красный, кинза, базилик, соль" },
+  { id:"salat-solya", cat:"zak", name:"Салат солья", weight:"200 гр", price:600, desc:"3 вида копченостей, чеснок, помидор, сыр Пармезан, сухарики «Кириешки»" },
+  { id:"salat-gruziya", cat:"zak", name:"Салат грузия", weight:"200 гр", price:600, desc:"Отварная говядина, фасоль красная, кинза, лук красный, орех греческий, огурцы свежие, перец болгарский, масло оливковое" },
+  { id:"mangal-salat", cat:"zak", name:"Мангал салат", weight:"300 гр", price:500, desc:"Баклажаны, перец чили, сладкий перец, помидоры, зел. лук, кинза" },
+  { id:"assorti-iz-zeleni", cat:"zak", name:"Ассорти из зелени", weight:"150 гр", price:350, img:"zelen", desc:"Кинза, укроп, базилик, петрушка, тархун, лук зеленый" },
+  { id:"myasnoe-assorti", cat:"zak", name:"Мясное ассорти", weight:"300 гр", price:800, desc:"Говядина, свиная шея, копченая колбаса, карбонад свиной" },
+  { id:"assorti-syrnoe", cat:"zak", name:"Ассорти сырное", weight:"200 гр", price:800, img:"syrnoe_assorti", desc:"Сыр Мааздам, Гауда, Чечел, сыр зеленый" },
+  { id:"assorti-po-kavkazski", cat:"zak", name:"Ассорти по-кавказски", weight:"300 гр", price:600, desc:"Помидор, огурцы, перец острый, зелень, брынза" },
+  { id:"rybnoe-assorti", cat:"zak", name:"Рыбное ассорти", weight:"тарелка", price:1000, desc:"Семга, масляная рыба" },
+  { id:"assorti-iz-soleniy", cat:"zak", name:"Ассорти из солений", weight:"250 гр", price:300, img:"solenya", desc:"Огурцы соленые, помидоры соленые, соленый перец, чеснок, капуста, черемша" },
+  { id:"yazyk-govyadina", cat:"zak", name:"Язык говядина", weight:"1 порция", price:400 },
+  { id:"seledka-po-russki", cat:"zak", name:"Селедка по-русски", weight:"200 гр", price:350, desc:"Селедка, картошка, укроп, масло подсолнечное" },
+  { id:"ovoschnaya-narezka", cat:"zak", name:"Овощная нарезка", weight:"200 гр", price:350, img:"ovoshi_bakinskie", desc:"Помидор, огурцы, перец болгарский" },
+  { id:"masliny-i-olivki", cat:"zak", name:"Маслины и оливки", weight:"150 гр", price:300 },
+  { id:"syr-brynza", cat:"zak", name:"Сыр брынза", weight:"100 гр", price:300 },
+  { id:"narezka-limonnaya", cat:"zak", name:"Нарезка лимонная", weight:"150 гр", price:200 },
+  { id:"shor-po-azerbaydzhanski", cat:"zak", name:"Шор по-азербайджански", weight:"150 гр", price:300, desc:"Сузма, укроп, мята, соль" },
+  { id:"baklazhannyy-rulet", cat:"zak", name:"Баклажанный рулет", weight:"200 гр", price:500, img:"baklazhany", desc:"Баклажан, орех греческий, кинза, майонез" },
+  { id:"sup-piti", cat:"sup", name:"Суп пити", weight:"300 гр", price:700, img:"piti", desc:"Мясо баранины, алча сушеная, картошка, нут, лук, курдюк, соль" },
+  { id:"bozbash-s-baraninoy", cat:"sup", name:"Бозбаш с бараниной", weight:"300 гр", price:600, desc:"Баранина, картошка, лук репчатый, томатная паста, нут, зелень по вкусу" },
+  { id:"bozbash-s-govyadinoy", cat:"sup", name:"Бозбаш с говядиной", weight:"300 гр", price:600, desc:"Мясо говядины, картошка, лук репчатый, томатная паста, нут, зелень по вкусу" },
+  { id:"bozbash-kurinyy", cat:"sup", name:"Бозбаш куриный", weight:"300 гр", price:450, desc:"Мясо курицы, картошка, лук репчатый, томатная паста, нут, зелень по вкусу" },
+  { id:"pelmeni-domashnie", cat:"sup", name:"Пельмени домашние", weight:"300 гр", price:450, img:"dyushbara", desc:"Фарш говяжий, тесто, соль, перец, бульон куриный или говяжий, сметана, зелень" },
+  { id:"kyufta-bozbash", cat:"sup", name:"Кюфта-бозбаш", weight:"300 гр", price:550, img:"kyufta", desc:"Нежный фарш из говядины, лук, мята, нут, картошка, алча сухая, соль, перец по вкусу" },
+  { id:"borsch", cat:"sup", name:"Борщ", weight:"300 гр", price:500 },
+  { id:"bozbash-polovinka", cat:"sup", name:"Бозбаш половинка", price:400 },
+  { id:"hashlama-baranina-tushenaya", cat:"az", name:"Хашлама баранина тушеная", weight:"400 гр", price:650, img:"buglama" },
+  { id:"dolma-po-azerbaydzhanski", cat:"az", name:"Долма по-азербайджански", weight:"250 гр", price:700, img:"dolma", desc:"Нежный фарш из говядины и баранины, мята, рис круглый, лист винограда" },
+  { id:"zharkoe-iz-baraniny", cat:"az", name:"Жаркое из баранины", weight:"300 гр", price:800, img:"zharkoe", desc:"Мясо барана, картошка, лук, перец болгарский, помидор, зелень" },
+  { id:"zharkoe-iz-govyadiny", cat:"az", name:"Жаркое из говядины", weight:"300 гр", price:800, desc:"Сочная мякоть говядины, лук, перец болгарский, грибы, картошка, зелень, соль, перец черный, помидор" },
+  { id:"zharkoe-iz-svininy", cat:"az", name:"Жаркое из свинины", weight:"300 гр", price:600, desc:"Свинина, картошка, лук, соль, перец болгарский, зелень" },
+  { id:"zharkoe-iz-kuricy", cat:"az", name:"Жаркое из курицы", weight:"300 гр", price:600, desc:"Филе куриное, картошка, лук, соль, перец болгарский, зелень" },
+  { id:"golubcy", cat:"az", name:"Голубцы", weight:"3 шт", price:600, desc:"Фарш говяжий, зелень, рис, капуста, лук, перец черный молотый, соус томатный" },
+  { id:"cyplenok-tabaka", cat:"az", name:"Цыпленок табака", weight:"1 шт", price:700, desc:"Молодой цыпленок, подается с картошкой по-деревенски" },
+  { id:"tava-kebab", cat:"az", name:"Тава кебаб", weight:"350 гр", price:600 },
+  { id:"hinkali-po-gruzinski", cat:"az", name:"Хинкали по-грузински", weight:"350 гр", price:600, img:"hinkali" },
+  { id:"kurica-zharenaya-po-derevenski", cat:"az", name:"Курица жареная по-деревенски", weight:"350 гр", price:650 },
+  { id:"plov-po-azerbaydzhanski", cat:"az", name:"Плов по-азербайджански", weight:"300 гр", price:600, img:"plov_az" },
+  { id:"soyutma-iz-govyadiny-s-kartoshkoy", cat:"az", name:"Соютма из говядины с картошкой", weight:"300 гр", price:600 },
+  { id:"govurma-iz-govyadiny", cat:"az", name:"Говурма из говядины", weight:"300 гр", price:700 },
+  { id:"yaichnica-glazunya", cat:"sup", name:"Яичница глазунья", price:300 },
+  { id:"yaichnica-s-pomidorami", cat:"sup", name:"Яичница с помидорами", price:500 },
+  { id:"hinkali-po-azerbaydzhanski", cat:"sup", name:"Хинкали по-азербайджански", price:600 },
+  { id:"zharenaya-kartoshka-na-skovorode-na-sliv", cat:"mangal", name:"Жареная картошка на сковороде на сливочном масле", weight:"150 гр", price:300 },
+  { id:"kartoshka-fri", cat:"mangal", name:"Картошка фри", weight:"150 гр", price:200 },
+  { id:"kartofel-pyure", cat:"mangal", name:"Картофель пюре", weight:"150 гр", price:200 },
+  { id:"suluguni-zharenyy", cat:"zak", name:"Сулугуни жареный", weight:"150 гр", price:400 },
+  { id:"kutab-s-myasom", cat:"zak", name:"Кутаб с мясом", weight:"1 шт", price:350, img:"kutab_myaso" },
+  { id:"kutab-s-zelenyu", cat:"zak", name:"Кутаб с зеленью", weight:"1 шт", price:300, img:"kutab_zelen" },
+  { id:"kutab-s-syrom", cat:"zak", name:"Кутаб с сыром", weight:"1 шт", price:300 },
+  { id:"hachapuri-imeretinskiy", cat:"zak", name:"Хачапури имеретинский", weight:"350 гр", price:650, img:"hachapuri" },
+  { id:"hachapuri-po-adzharski", cat:"zak", name:"Хачапури по-аджарски", weight:"350 гр", price:650 },
+  { id:"okroshka-na-ayrane", cat:"zak", name:"Окрошка на айране", price:100 },
+  { id:"maconi", cat:"zak", name:"Мацони", price:100 },
+  { id:"maconi-s-chesnokom", cat:"zak", name:"Мацони с чесноком", price:100 },
+  { id:"dovga", cat:"zak", name:"Довга", price:150, img:"dovga" },
+  { id:"sous-1000-ostrovov", cat:"zak", name:"Соус 1000 островов", price:100 },
+  { id:"sous-syrnyy", cat:"zak", name:"Соус сырный", price:100 },
+  { id:"sous-belyy-chesnochnyy", cat:"zak", name:"Соус белый чесночный", price:100 },
+  { id:"nar-sharab", cat:"zak", name:"Нар шараб", price:100 },
+  { id:"ketchup", cat:"zak", name:"Кетчуп", price:100 },
+  { id:"fruktovaya-tarelka", cat:"sweet", name:"Фруктовая тарелка", weight:"1 шт", price:1000, desc:"Апельсин, яблоко, киви, виноград, груша, банан" },
+  { id:"arbuz", cat:"sweet", name:"Арбуз", weight:"тарелка", price:350 },
+  { id:"dynya", cat:"sweet", name:"Дыня", weight:"тарелка", price:350 },
+  { id:"morozhenoe-plombir", cat:"sweet", name:"Мороженое пломбир", weight:"150 гр", price:400 },
+  { id:"morozhenoe-fruktovoe", cat:"sweet", name:"Мороженое фруктовое", weight:"150 гр", price:400 },
+  { id:"pahlava-azerbaydzhanskaya", cat:"sweet", name:"Пахлава азербайджанская", weight:"1 шт", price:300, img:"sladosti" },
+  { id:"shtrudel-yablochnyy", cat:"sweet", name:"Штрудель яблочный", weight:"1 шт", price:450 },
+  { id:"varene-assorti", cat:"sweet", name:"Варенье ассорти", weight:"150 гр", price:350, img:"varene" },
+  { id:"mors-klyukvennyy", cat:"chai", name:"Морс клюквенный", weight:"1 л", price:300 },
+  { id:"sok-v-assortimente", cat:"chai", name:"Сок в ассортименте", weight:"1 л", price:350 },
+  { id:"sok-granatovyy", cat:"chai", name:"Сок гранатовый", weight:"1 л", price:400 },
+  { id:"limonad-tarhun-dyushes", cat:"chai", name:"Лимонад тархун, дюшес", weight:"500 мл", price:200 },
+  { id:"mineralka-sirab", cat:"chai", name:"Минералка сираб", weight:"500 мл", price:200 },
+  { id:"bonakva-s-gazombez-gaza", cat:"chai", name:"Бонаква с газом/без газа", weight:"500 мл", price:150 },
+  { id:"fanta-kola", cat:"chai", name:"Фанта, кола", weight:"500 мл", price:200 },
+  { id:"sok-fresh-granat", cat:"chai", name:"Сок фреш гранат", weight:"1 стакан", price:350 },
+  { id:"sok-fresh-apelsin", cat:"chai", name:"Сок фреш апельсин", weight:"1 стакан", price:350 },
+  { id:"chay-s-myatoy", cat:"chai", name:"Чай с мятой", weight:"1 л", price:250 },
+  { id:"chay-s-chabrecom", cat:"chai", name:"Чай с чабрецом", weight:"1 л", price:250, img:"chaj_nabor" },
+  { id:"chay-zelenyy", cat:"chai", name:"Чай зеленый", weight:"1 л", price:250 },
+  { id:"chay", cat:"chai", name:"Чай", weight:"2 л", price:400 },
+  { id:"kofe-espresso", cat:"chai", name:"Кофе эспрессо", price:100 },
+  { id:"sheyka-svinaya", cat:"mangal", name:"Шейка свиная", weight:"200 гр", price:550 },
+  { id:"lyulya-svinina", cat:"mangal", name:"Люля свинина", weight:"200 гр", price:500, img:"lyulya_telyatina" },
+  { id:"svinina-karbonad", cat:"mangal", name:"Свинина карбонад", weight:"200 гр", price:500 },
+  { id:"kurica", cat:"mangal", name:"Курица", weight:"200 гр", price:450, img:"shashlyk_kurica" },
+  { id:"perepelka", cat:"mangal", name:"Перепелка", weight:"2 шт", price:700 },
+  { id:"shashlyk-basturma", cat:"mangal", name:"Шашлык бастурма", weight:"200 гр", price:1000, img:"shashlyk_telyatina", desc:"ВЫРЕЗКА ИЗ ГОВЯДИНЫ" },
+  { id:"shashlyk-ot-shefa", cat:"mangal", name:"Шашлык от шефа", weight:"1 кг", price:3000, img:"assorti_hanski", desc:"Баранина, корейка, карбонат, курица, шейка, люля" },
+  { id:"yabloko-baranina", cat:"mangal", name:"Яблоко баранина", weight:"200 гр", price:800, img:"shashlyk_baranina" },
+  { id:"lyulya-baranina", cat:"mangal", name:"Люля баранина", weight:"200 гр", price:600, img:"lyulya_baranina" },
+  { id:"baranini-rebra-semechki", cat:"mangal", name:"Бараньи ребра семечки", weight:"1 шампур", price:500 },
+  { id:"koreyka-iz-baraniny", cat:"mangal", name:"Корейка из баранины", weight:"200 гр", price:900, img:"shashlyk_korejka" },
+  { id:"pechen-obychnaya", cat:"mangal", name:"Печень обычная", weight:"200 гр", price:500 },
+  { id:"pechen-s-kurdyukom", cat:"mangal", name:"Печень с курдюком", weight:"200 гр", price:550 },
+  { id:"serdce", cat:"mangal", name:"Сердце", weight:"200 гр", price:500 },
+  { id:"serdce-s-kurdyukom", cat:"mangal", name:"Сердце с курдюком", weight:"200 гр", price:550 },
+  { id:"barani-pochki", cat:"mangal", name:"Бараньи почки", weight:"200 гр", price:500 },
+  { id:"kartofelnye-lyulya", cat:"mangal", name:"Картофельные люля", weight:"200 гр", price:200 },
+  { id:"kartoshka-kulyama", cat:"mangal", name:"Картошка куляма", weight:"200 гр", price:200 },
+  { id:"kartoshka-s-kurdyukom", cat:"mangal", name:"Картошка с курдюком", weight:"300 гр", price:400, img:"kartofel_kurdyuk" },
+  { id:"semga", cat:"mangal", name:"Семга", weight:"200 гр", price:1100, img:"shashlyk_semga" },
+  { id:"krevetki", cat:"mangal", name:"Креветки", weight:"10 шт", price:750 },
+  { id:"pomidory", cat:"mangal", name:"Помидоры", weight:"1 шт", price:150 },
+  { id:"baklazhany", cat:"mangal", name:"Баклажаны", weight:"1 шт", price:150 },
+  { id:"perec-struchkovyy", cat:"mangal", name:"Перец стручковый", weight:"1 шт", price:100 },
+  { id:"perec-bolgarskiy", cat:"mangal", name:"Перец болгарский", weight:"1 шт", price:150 },
+  { id:"griby-shampinony", cat:"mangal", name:"Грибы шампиньоны", weight:"200 гр", price:250, img:"griby" },
+  { id:"assorti-iz-ovoschey-na-mangale", cat:"mangal", name:"Ассорти из овощей на мангале", weight:"300 гр", price:400, img:"ovoshi_vertel" },
+  { id:"sadzh-iz-baraniny", cat:"az", name:"Садж из баранины", weight:"4 персоны", price:3000, img:"sadzh_baranina", desc:"Баранина, картошка, лук, грибы, баклажан, помидор, соль, лаваш тонкий, перец болгарский" },
+  { id:"sadzh-iz-govyadiny", cat:"az", name:"Садж из говядины", weight:"4 персоны", price:3000, img:"sadzh_telyatina", desc:"Говядина, картошка, лук, помидор, перец острый, грибы, перец болгарский, баклажан, лаваш тонкий" },
+  { id:"sadzh-iz-svininy", cat:"az", name:"Садж из свинины", weight:"4 персоны", price:2500, desc:"Свинина, картошка, лук, помидор, грибы, перец болгарский, баклажан, лаваш тонкий" },
+  { id:"sadzh-iz-kuricy", cat:"az", name:"Садж из курицы", weight:"4 персоны", price:2500, img:"sadzh_kurica", desc:"Курица, картошка, лук, помидор, грибы, перец острый, перец болгарский, баклажан, лаваш тонкий" }
 ];
 
 /* --------------------------- УТИЛИТЫ -------------------------------- */
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const money = n => n.toLocaleString('ru-RU').replace(/\u00A0/g, ' ') + ' ₽';
+const priceText = i => i.price2 ? `${i.price} / ${i.price2} ₽` : money(i.price);
 const byId = id => MENU.find(i => i.id === id);
 
 function toast(text) {
@@ -126,25 +163,54 @@ function renderTabs() {
   ).join('');
 }
 
-function renderDishes() {
-  const wrap = $('#dishes');
-  const items = MENU.filter(i => i.cat === activeCat);
-  wrap.innerHTML = items.map(i => `
+function cardHTML(i) {
+  return `
     <article class="card">
       <div class="card__img">
-        <img src="assets/img/menu/${i.id}.webp" alt="${i.name}" loading="lazy" width="720" height="960">
+        <img src="assets/img/menu/${i.img}.webp" alt="${i.name}" loading="lazy" width="720" height="960">
         ${i.badge ? `<span class="card__badge">${i.badge}</span>` : ''}
         <button class="card__add" data-add="${i.id}" aria-label="Добавить «${i.name}» в заказ">
           <svg class="ic"><use href="#i-plus"/></svg>
         </button>
       </div>
       <h3 class="card__name">${i.name}</h3>
-      <p class="card__desc">${i.desc}</p>
+      ${i.desc ? `<p class="card__desc">${i.desc}</p>` : ''}
       <div class="card__foot">
-        <span class="card__price">${money(i.price)}</span>
+        <span class="card__price">${priceText(i)}</span>
         ${i.weight ? `<span class="card__weight">${i.weight}</span>` : ''}
       </div>
-    </article>`).join('');
+    </article>`;
+}
+
+function rowHTML(i) {
+  return `
+    <div class="m-row">
+      <div class="m-row__main">
+        <div class="m-row__name">${i.name}${i.desc ? `<span class="m-row__desc">${i.desc}</span>` : ''}</div>
+      </div>
+      <div class="m-row__meta">
+        ${i.weight ? `<span class="m-row__weight">${i.weight}</span>` : ''}
+        <b class="m-row__price">${priceText(i)}</b>
+        <button class="m-row__add" data-add="${i.id}" aria-label="Добавить «${i.name}» в заказ">
+          <svg class="ic"><use href="#i-plus"/></svg>
+        </button>
+      </div>
+    </div>`;
+}
+
+function renderDishes() {
+  const wrap = $('#dishes');
+  const items = MENU.filter(i => i.cat === activeCat);
+  const withPhoto = items.filter(i => i.img);
+  const rest = items.filter(i => !i.img);
+
+  let html = '';
+  if (withPhoto.length) html += withPhoto.map(cardHTML).join('');
+  if (rest.length) {
+    html += `<div class="menu-list"><div class="menu-list__cap">Также в меню</div>${rest.map(rowHTML).join('')}</div>`;
+  }
+  wrap.innerHTML = html;
+  wrap.classList.toggle('dishes--compact', !withPhoto.length);
 }
 
 $('#tabs').addEventListener('click', e => {
@@ -199,11 +265,14 @@ function renderCart() {
 
   body.innerHTML = entries.map(([id, q]) => {
     const it = byId(id);
+    const thumb = it.img
+      ? `<img src="assets/img/menu/${it.img}.webp" alt="">`
+      : `<span class="cart-item__ph">${it.name.trim()[0]}</span>`;
     return `<div class="cart-item">
-      <div class="cart-item__img"><img src="assets/img/menu/${it.id}.webp" alt=""></div>
+      <div class="cart-item__img">${thumb}</div>
       <div class="cart-item__main">
         <div class="cart-item__name">${it.name}</div>
-        <div class="cart-item__sub">${it.weight || ''}${it.weight ? ' · ' : ''}${money(it.price)}</div>
+        <div class="cart-item__sub">${it.weight || ''}${it.weight ? ' · ' : ''}${priceText(it)}</div>
         <div class="cart-item__row">
           <div class="qty">
             <button data-dec="${id}" aria-label="Убрать одну порцию">−</button>
