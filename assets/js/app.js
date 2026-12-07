@@ -101,7 +101,7 @@ const MENU = [
   { id:"sok-fresh-granat", cat:"chai", name:"Сок фреш гранат", weight:"1 стакан", price:350 },
   { id:"sok-fresh-apelsin", cat:"chai", name:"Сок фреш апельсин", weight:"1 стакан", price:350 },
   { id:"chay-s-myatoy", cat:"chai", name:"Чай с мятой", weight:"1 л", price:250 },
-  { id:"chay-s-chabrecom", cat:"chai", name:"Чай с чабрецом", weight:"1 л", price:250, img:"chaj_nabor" },
+  { id:"chay-s-chabrecom", cat:"chai", name:"Чай с чабрецом", weight:"1 л", price:250 },
   { id:"chay-zelenyy", cat:"chai", name:"Чай зеленый", weight:"1 л", price:250 },
   { id:"chay", cat:"chai", name:"Чай", weight:"2 л", price:400 },
   { id:"kofe-espresso", cat:"chai", name:"Кофе эспрессо", price:100 },
@@ -201,13 +201,17 @@ function rowHTML(i) {
 function renderDishes() {
   const wrap = $('#dishes');
   const items = MENU.filter(i => i.cat === activeCat);
-  const withPhoto = items.filter(i => i.img);
-  const rest = items.filter(i => !i.img);
+  let withPhoto = items.filter(i => i.img);
+  let rest = items.filter(i => !i.img);
+
+  // если фотографий в категории мало — не растягиваем одинокую карточку, показываем компактный список с миниатюрами
+  if (withPhoto.length < 2) { rest = items; withPhoto = []; }
 
   let html = '';
   if (withPhoto.length) html += withPhoto.map(cardHTML).join('');
   if (rest.length) {
-    html += `<div class="menu-list"><div class="menu-list__cap">Также в меню</div>${rest.map(rowHTML).join('')}</div>`;
+    const cap = withPhoto.length ? '<div class="menu-list__cap">Также в меню</div>' : '';
+    html += `<div class="menu-list">${cap}${rest.map(rowHTML).join('')}</div>`;
   }
   wrap.innerHTML = html;
   wrap.classList.toggle('dishes--compact', !withPhoto.length);
