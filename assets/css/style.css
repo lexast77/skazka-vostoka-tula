@@ -642,7 +642,7 @@ h2 em,h1 em,h3 em{font-style:italic;color:var(--pom)}
   .dishes{grid-template-columns:repeat(2,1fr);gap:24px 14px}
   .tabs{overflow:visible}
   .card__name{font-size:17px}
-  .card__desc{display:none}
+  .card__desc{display:none;min-height:0}
   .card__add{width:38px;height:38px;right:9px;bottom:9px}
   .footer__top{flex-direction:column}
   .cart-fab{right:16px;bottom:16px;width:54px;height:54px}

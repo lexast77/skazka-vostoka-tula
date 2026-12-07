@@ -110,7 +110,7 @@ const MENU = [
   { id:"svinina-karbonad", cat:"mangal", name:"Свинина карбонад", weight:"200 гр", price:500 },
   { id:"kurica", cat:"mangal", name:"Курица", weight:"200 гр", price:450, img:"shashlyk_kurica" },
   { id:"perepelka", cat:"mangal", name:"Перепелка", weight:"2 шт", price:700 },
-  { id:"shashlyk-basturma", cat:"mangal", name:"Шашлык бастурма", weight:"200 гр", price:1000, img:"shashlyk_telyatina", desc:"ВЫРЕЗКА ИЗ ГОВЯДИНЫ" },
+  { id:"shashlyk-basturma", cat:"mangal", name:"Шашлык бастурма", weight:"200 гр", price:1000, img:"shashlyk_telyatina", desc:"Вырезка из говядины" },
   { id:"shashlyk-ot-shefa", cat:"mangal", name:"Шашлык от шефа", weight:"1 кг", price:3000, img:"assorti_hanski", desc:"Баранина, корейка, карбонат, курица, шейка, люля" },
   { id:"yabloko-baranina", cat:"mangal", name:"Яблоко баранина", weight:"200 гр", price:800, img:"shashlyk_baranina" },
   { id:"lyulya-baranina", cat:"mangal", name:"Люля баранина", weight:"200 гр", price:600, img:"lyulya_baranina" },
@@ -135,7 +135,7 @@ const MENU = [
   { id:"sadzh-iz-baraniny", cat:"az", name:"Садж из баранины", weight:"4 персоны", price:3000, img:"sadzh_baranina", desc:"Баранина, картошка, лук, грибы, баклажан, помидор, соль, лаваш тонкий, перец болгарский" },
   { id:"sadzh-iz-govyadiny", cat:"az", name:"Садж из говядины", weight:"4 персоны", price:3000, img:"sadzh_telyatina", desc:"Говядина, картошка, лук, помидор, перец острый, грибы, перец болгарский, баклажан, лаваш тонкий" },
   { id:"sadzh-iz-svininy", cat:"az", name:"Садж из свинины", weight:"4 персоны", price:2500, desc:"Свинина, картошка, лук, помидор, грибы, перец болгарский, баклажан, лаваш тонкий" },
-  { id:"sadzh-iz-kuricy", cat:"az", name:"Садж из курицы", weight:"4 персоны", price:2500, img:"sadzh_kurica", desc:"Курица, картошка, лук, помидор, грибы, перец острый, перец болгарский, баклажан, лаваш тонкий" }
+  { id:"sadzh-iz-kuricy", cat:"az", name:"Садж из курицы", weight:"4 персоны", price:2500, desc:"Курица, картошка, лук, помидор, грибы, перец острый, перец болгарский, баклажан, лаваш тонкий" }
 ];
 
 /* --------------------------- УТИЛИТЫ -------------------------------- */
@@ -174,7 +174,7 @@ function cardHTML(i) {
         </button>
       </div>
       <h3 class="card__name">${i.name}</h3>
-      ${i.desc ? `<p class="card__desc">${i.desc}</p>` : ''}
+      <p class="card__desc">${i.desc || ''}</p>
       <div class="card__foot">
         <span class="card__price">${priceText(i)}</span>
         ${i.weight ? `<span class="card__weight">${i.weight}</span>` : ''}
