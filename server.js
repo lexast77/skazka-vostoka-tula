@@ -49,6 +49,15 @@ const MAX_CHAT_ID = (process.env.MAX_CHAT_ID || '').trim();   // либо гру
 const ADMIN_TOKEN = (process.env.ADMIN_TOKEN || '').trim();
 const MAX_TEST_MODE = process.env.MAX_TEST_MODE === '1';
 
+/* Дополнительные каналы уведомлений (любой можно включить отдельно). */
+const VK_TOKEN = (process.env.VK_TOKEN || '').trim();          // ключ сообщества ВК
+const VK_PEER_IDS = (process.env.VK_PEER_ID || '').split(',').map(v => v.trim()).filter(Boolean);
+const VK_GROUP_ID = (process.env.VK_GROUP_ID || '').trim();
+const SMSRU_API_ID = (process.env.SMSRU_API_ID || '').trim();   // sms.ru
+const SMSRU_TO = (process.env.SMSRU_TO || '').split(',').map(v => onlyDigitsStr(v)).filter(Boolean);
+const TG_TOKEN = (process.env.TG_BOT_TOKEN || '').trim();
+const TG_CHAT = (process.env.TG_CHAT_ID || '').trim();
+
 const DATA_DIR = path.join(ROOT, 'data');
 const LOG_FILE = path.join(DATA_DIR, 'orders.jsonl');
 
@@ -108,6 +117,7 @@ function appendLog(entry) {
 }
 
 const onlyDigits = s => String(s || '').replace(/\D/g, '');
+function onlyDigitsStr(v) { return String(v || '').replace(/[^0-9]/g, ''); }
 const clean = (s, max = 400) => String(s == null ? '' : s).trim().slice(0, max);
 
 function isPhone(v) {
@@ -161,6 +171,110 @@ async function sendToMax(text) {
     console.error('[max] error', e.message);
     return { ok: false, reason: 'network', details: e.message };
   }
+}
+
+/* -------------------- другие каналы уведомлений ------------------------ */
+
+function httpJson(method, urlString, body) {
+  return new Promise((resolve, reject) => {
+    const url = new URL(urlString);
+    const buf = body ? Buffer.from(typeof body === 'string' ? body : new URLSearchParams(body).toString()) : null;
+    const req = https.request({
+      method, hostname: url.hostname, path: url.pathname + url.search,
+      headers: Object.assign({
+        'Accept': 'application/json'
+      }, buf ? {
+        'Content-Type': typeof body === 'string' ? 'application/json' : 'application/x-www-form-urlencoded',
+        'Content-Length': buf.length
+      } : {}),
+      timeout: 15000
+    }, res => {
+      const c = [];
+      res.on('data', d => c.push(d));
+      res.on('end', () => {
+        const text = Buffer.concat(c).toString('utf8');
+        let json = null;
+        try { json = JSON.parse(text); } catch (e) {}
+        resolve({ status: res.statusCode, json, text });
+      });
+    });
+    req.on('timeout', () => req.destroy(new Error('timeout')));
+    req.on('error', reject);
+    if (buf) req.write(buf);
+    req.end();
+  });
+}
+
+/* ВКонтакте: сообщество + ключ доступа с правом «Сообщения сообщества» */
+async function sendToVk(text) {
+  if (!VK_TOKEN || !VK_PEER_IDS.length) return { ok: false, reason: 'vk_not_configured' };
+  const errors = [];
+  let sent = 0;
+  for (const peer of VK_PEER_IDS) {
+    const params = new URLSearchParams({
+      access_token: VK_TOKEN,
+      v: '5.199',
+      peer_id: peer,
+      random_id: String(Math.floor(Math.random() * 2 ** 31)),
+      message: text
+    });
+    if (VK_GROUP_ID) params.set('group_id', VK_GROUP_ID);
+    try {
+      const r = await httpJson('POST', 'https://api.vk.ru/method/messages.send', params);
+      if (r.json && r.json.error) {
+        errors.push(`${peer}: ${r.json.error.error_code} ${r.json.error.error_msg}`);
+      } else sent++;
+    } catch (e) { errors.push(`${peer}: ${e.message}`); }
+  }
+  return sent ? { ok: true, sent } : { ok: false, reason: 'vk_error', details: errors.join('; ').slice(0, 300) };
+}
+
+/* SMS через sms.ru — работает даже без интернета на телефоне получателя */
+async function sendSms(text) {
+  if (!SMSRU_API_ID || !SMSRU_TO.length) return { ok: false, reason: 'sms_not_configured' };
+  const params = new URLSearchParams({
+    api_id: SMSRU_API_ID,
+    to: SMSRU_TO.join(','),
+    msg: text.length > 600 ? text.slice(0, 597) + '...' : text,
+    json: '1'
+  });
+  try {
+    const r = await httpJson('GET', 'https://sms.ru/sms/send?' + params.toString());
+    const ok = r.json && r.json.status === 'OK';
+    return ok ? { ok: true } : { ok: false, reason: 'sms_error', details: (r.json && r.json.status_text) || r.text.slice(0, 200) };
+  } catch (e) { return { ok: false, reason: 'sms_network', details: e.message }; }
+}
+
+/* Telegram — оставлен как необязательный канал (в РФ работает через прокси) */
+async function sendTg(text) {
+  if (!TG_TOKEN || !TG_CHAT) return { ok: false, reason: 'tg_not_configured' };
+  try {
+    const r = await httpJson('POST', `https://api.telegram.org/bot${TG_TOKEN}/sendMessage`,
+      { chat_id: TG_CHAT, text, disable_web_page_preview: true });
+    return r.json && r.json.ok ? { ok: true } : { ok: false, reason: 'tg_error', details: r.text.slice(0, 200) };
+  } catch (e) { return { ok: false, reason: 'tg_network', details: e.message }; }
+}
+
+/* Сколько каналов настроено и куда реально ушло сообщение */
+function channels() {
+  const list = [];
+  if (MAX_TOKEN && (MAX_USER_ID || MAX_CHAT_ID)) list.push(['max', sendToMax]);
+  if (VK_TOKEN && VK_PEER_IDS.length) list.push(['vk', sendToVk]);
+  if (SMSRU_API_ID && SMSRU_TO.length) list.push(['sms', sendSms]);
+  if (TG_TOKEN && TG_CHAT) list.push(['tg', sendTg]);
+  return list;
+}
+
+async function notifyAll(text) {
+  const list = channels();
+  if (!list.length) return { delivered: false, results: {}, reason: 'no_channels' };
+  const results = {};
+  await Promise.all(list.map(async ([name, fn]) => {
+    try { results[name] = await fn(text); }
+    catch (e) { results[name] = { ok: false, reason: 'exception', details: e.message }; }
+  }));
+  const delivered = Object.values(results).some(r => r.ok);
+  return { delivered, results };
 }
 
 /* -------------------------------- заказы ------------------------------- */
@@ -223,21 +337,17 @@ async function handleOrder(req, res) {
   };
 
   const text = formatOrder(order);
-  const result = MAX_TOKEN && (MAX_USER_ID || MAX_CHAT_ID)
-    ? await sendToMax(text)
-    : { ok: false, reason: 'max_not_configured' };
+  const n = await notifyAll(text);
+  appendLog(Object.assign({}, order, { notify: n, text }));
 
-  appendLog(Object.assign({}, order, { max: result, text }));
+  if (n.delivered) return send(res, 200, { ok: true, delivered: true, id: order.id, channels: Object.keys(n.results) });
 
-  if (result.ok) return send(res, 200, { ok: true, delivered: true, id: order.id });
-
-  // MAX не настроен или недоступен — заявка уже сохранена, гостю предлагаем позвонить
+  // заявка сохранена на сервере, но ни один канал не сработал — предлагаем позвонить
   return send(res, 200, {
     ok: true,
     delivered: false,
     id: order.id,
-    reason: result.reason,
-    hint: MAX_TEST_MODE ? 'test_mode' : undefined
+    reason: n.reason || Object.values(n.results).map(r => r.reason).join(',') || 'not_delivered'
   });
 }
 
@@ -262,13 +372,13 @@ async function handleBooking(req, res) {
   };
 
   const text = formatBooking(booking);
-  const result = MAX_TOKEN && (MAX_USER_ID || MAX_CHAT_ID)
-    ? await sendToMax(text)
-    : { ok: false, reason: 'max_not_configured' };
-
-  appendLog(Object.assign({}, booking, { max: result, text }));
-  if (result.ok) return send(res, 200, { ok: true, delivered: true, id: booking.id });
-  return send(res, 200, { ok: true, delivered: false, id: booking.id, reason: result.reason });
+  const n = await notifyAll(text);
+  appendLog(Object.assign({}, booking, { notify: n, text }));
+  if (n.delivered) return send(res, 200, { ok: true, delivered: true, id: booking.id, channels: Object.keys(n.results) });
+  return send(res, 200, {
+    ok: true, delivered: false, id: booking.id,
+    reason: n.reason || Object.values(n.results).map(r => r.reason).join(',') || 'not_delivered'
+  });
 }
 
 /* ------------------------------ статика -------------------------------- */
@@ -306,12 +416,16 @@ const server = http.createServer((req, res) => {
   if (req.method === 'GET' && url === '/api/health') {
     return send(res, 200, {
       ok: true,
+      channels: channels().map(([name]) => name),
       max: {
         token: Boolean(MAX_TOKEN),
         recipient: MAX_CHAT_ID ? 'chat' : (MAX_USER_ID ? 'user' : null),
-        configured: Boolean(MAX_TOKEN && (MAX_USER_ID || MAX_CHAT_ID)),
-        testMode: MAX_TEST_MODE
-      }
+        configured: Boolean(MAX_TOKEN && (MAX_USER_ID || MAX_CHAT_ID))
+      },
+      vk: { configured: Boolean(VK_TOKEN && VK_PEER_IDS.length), peers: VK_PEER_IDS.length },
+      sms: { configured: Boolean(SMSRU_API_ID && SMSRU_TO.length), recipients: SMSRU_TO.length },
+      tg: { configured: Boolean(TG_TOKEN && TG_CHAT) },
+      testMode: MAX_TEST_MODE
     });
   }
 
@@ -333,5 +447,6 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, () => {
   console.log(`Сказка Востока: http://localhost:${PORT}`);
   console.log(`MAX: ${MAX_TOKEN ? 'токен задан' : 'токен НЕ задан'} · получатель: ${MAX_CHAT_ID ? 'chat ' + MAX_CHAT_ID : (MAX_USER_ID ? 'user ' + MAX_USER_ID : 'не задан')}`);
-  if (!MAX_TOKEN) console.log('Заказы будут сохраняться в data/orders.jsonl, пока не настроен бот MAX (.env).');
+  const list = channels().map(([n]) => n);
+  console.log('Каналы уведомлений: ' + (list.length ? list.join(', ') : 'нет — заказы только в data/orders.jsonl'));
 });
