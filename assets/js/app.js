@@ -8,12 +8,14 @@ const PHONE_PRETTY = '+7 905 621-62-77';
 
 /* ------------------------------ МЕНЮ ---------------------------------- */
 const CATS = [
-  { id: 'az',     label: 'Азербайджанская кухня' },
-  { id: 'mangal', label: 'Мангал' },
-  { id: 'zak',    label: 'Закуски и салаты' },
-  { id: 'sup',    label: 'Супы' },
-  { id: 'chai',   label: 'Чай и напитки' },
-  { id: 'sweet',  label: 'Десерты' }
+  { id: 'az',        label: 'Азербайджанская кухня' },
+  { id: 'mangal',    label: 'Мангал' },
+  { id: 'zak',       label: 'Закуски и салаты' },
+  { id: 'sup',       label: 'Супы' },
+  { id: 'breakfast', label: 'Завтрак' },
+  { id: 'garnir',    label: 'Гарниры' },
+  { id: 'chai',      label: 'Чай и напитки' },
+  { id: 'sweet',     label: 'Десерты' }
 ];
 
 const MENU = [
@@ -62,12 +64,12 @@ const MENU = [
   { id:"plov-po-azerbaydzhanski", cat:"az", name:"Плов по-азербайджански", weight:"300 гр", price:600, img:"plov_az" },
   { id:"soyutma-iz-govyadiny-s-kartoshkoy", cat:"az", name:"Соютма из говядины с картошкой", weight:"300 гр", price:600, img:"soyutma-iz-govyadiny-s-kartoshkoy" },
   { id:"govurma-iz-govyadiny", cat:"az", name:"Говурма из говядины", weight:"300 гр", price:700, img:"govurma-iz-govyadiny" },
-  { id:"yaichnica-glazunya", cat:"sup", name:"Яичница глазунья", price:300, img:"yaichnica-glazunya" },
-  { id:"yaichnica-s-pomidorami", cat:"sup", name:"Яичница с помидорами", price:500, img:"yaichnica-s-pomidorami" },
-  { id:"hinkali-po-azerbaydzhanski", cat:"sup", name:"Хинкали по-азербайджански", price:600, img:"hinkali-po-azerbaydzhanski" },
-  { id:"zharenaya-kartoshka-na-skovorode-na-sliv", cat:"mangal", name:"Жареная картошка на сковороде на сливочном масле", weight:"150 гр", price:300, img:"zharenaya-kartoshka-na-skovorode-na-slivochnom-masle" },
-  { id:"kartoshka-fri", cat:"mangal", name:"Картошка фри", weight:"150 гр", price:200, img:"kartoshka-fri" },
-  { id:"kartofel-pyure", cat:"mangal", name:"Картофель пюре", weight:"150 гр", price:200, img:"kartofel-pyure" },
+  { id:"yaichnica-glazunya", cat:"breakfast", name:"Яичница глазунья", price:300, img:"yaichnica-glazunya" },
+  { id:"yaichnica-s-pomidorami", cat:"breakfast", name:"Яичница с помидорами", price:500, img:"yaichnica-s-pomidorami" },
+  { id:"hinkali-po-azerbaydzhanski", cat:"az", name:"Хинкали по-азербайджански", price:600, img:"hinkali-po-azerbaydzhanski" },
+  { id:"zharenaya-kartoshka-na-skovorode-na-sliv", cat:"garnir", name:"Жареная картошка на сковороде на сливочном масле", weight:"150 гр", price:300, img:"zharenaya-kartoshka-na-skovorode-na-slivochnom-masle" },
+  { id:"kartoshka-fri", cat:"garnir", name:"Картошка фри", weight:"150 гр", price:200, img:"kartoshka-fri" },
+  { id:"kartofel-pyure", cat:"garnir", name:"Картофель пюре", weight:"150 гр", price:200, img:"kartofel-pyure" },
   { id:"suluguni-zharenyy", cat:"zak", name:"Сулугуни жареный", weight:"150 гр", price:400, img:"suluguni-zharenyy" },
   { id:"kutab-s-myasom", cat:"zak", name:"Кутаб с мясом", weight:"1 шт", price:350, img:"kutab_myaso" },
   { id:"kutab-s-zelenyu", cat:"zak", name:"Кутаб с зеленью", weight:"1 шт", price:300, img:"kutab_zelen" },
@@ -215,6 +217,7 @@ function renderDishes() {
   }
   wrap.innerHTML = html;
   wrap.classList.toggle('dishes--compact', !withPhoto.length);
+  wrap.classList.toggle('dishes--few', withPhoto.length > 0 && withPhoto.length <= 3);
 }
 
 $('#tabs').addEventListener('click', e => {
