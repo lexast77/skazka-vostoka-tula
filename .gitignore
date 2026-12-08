@@ -1,3 +1,6 @@
 _preview/
 .netlify/
 *.log
+data/
+.env
+node_modules/

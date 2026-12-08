@@ -1,0 +1,14 @@
+{
+  "name": "skazka-vostoka-tula",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Сайт кафе «Сказка Востока» (Тула) + приём заказов в MAX",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -327,7 +327,7 @@
       <h2>Заберёте <em>горячим</em></h2>
       <div class="steps">
         <div class="step"><span class="step__num">1</span><div><b>Выбираете блюда</b><p>В меню на сайте или по телефону — подскажем, что взять на компанию.</p></div></div>
-        <div class="step"><span class="step__num">2</span><div><b>Оформляете заказ</b><p>Корзина на сайте, звонок или сообщение в MAX. Оплата картой или QR-кодом.</p></div></div>
+        <div class="step"><span class="step__num">2</span><div><b>Оформляете заказ</b><p>Корзина на сайте: заявка сразу приходит в кафе. Оплата при получении — картой или QR-кодом.</p></div></div>
         <div class="step"><span class="step__num">3</span><div><b>Забираете на Льва Толстого, 82</b><p>Соберём и упакуем к нужному времени — скажите, когда планируете приехать.</p></div></div>
       </div>
     </div>
@@ -336,7 +336,7 @@
       <p>Шашлык, плов, садж и чай упакуем с собой: заберёте прямо из кафе, всё горячее. Доставки нет — но для больших заказов и банкетов позвоните заранее, подготовим к вашему приходу.</p>
       <div class="pickup-addr">
         <svg class="ic"><use href="#i-pin"/></svg>
-        <span>Тула, ул. Льва Толстого, 82<br>ежедневно 10:00 — 23:00<br>MAX: +7 920 792-05-04</span>
+        <span>Тула, ул. Льва Толстого, 82<br>ежедневно 10:00 — 23:00</span>
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap">
         <a class="btn btn--gold" href="https://max.ru/:share?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%C2%AB%D0%A1%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0%20%D0%92%D0%BE%D1%81%D1%82%D0%BE%D0%BA%D0%B0%C2%BB." target="_blank" rel="noopener" data-max><svg class="ic" style="width:17px;height:17px"><use href="#i-max"/></svg>Написать в MAX</a>
@@ -463,7 +463,7 @@
     </div>
     <div class="drawer__foot" id="cartFoot" hidden>
       <div class="cart-total"><span>Итого</span><b id="cartTotal">0 ₽</b></div>
-      <p class="cart-hint" id="cartHint">Самовывоз: Тула, ул. Льва Толстого, 82. Заказ скопируется — вставьте его в чат MAX (<b>+7 920 792-05-04</b>), мы подтвердим состав и время.</p>
+      <p class="cart-hint" id="cartHint">Самовывоз: Тула, ул. Льва Толстого, 82. Заказ уходит прямо в кафе — мы перезвоним, подтвердим состав и время.</p>
       <form class="modal__form" id="orderForm" novalidate>
         <div class="field-row">
           <div class="field"><label for="o-name">Имя</label><input id="o-name" name="name" type="text" placeholder="Как к вам обращаться" required></div>
@@ -471,7 +471,7 @@
         </div>
         <div class="field"><label for="o-time">Когда заберёте</label><input id="o-time" name="pickupTime" type="time"></div>
         <div class="field"><label for="o-note">Комментарий</label><textarea id="o-note" name="note" placeholder="Пожелания к заказу, время"></textarea></div>
-        <button class="btn btn--primary btn--block" type="submit"><svg class="ic" style="width:17px;height:17px"><use href="#i-max"/></svg>Отправить заказ в MAX</button>
+        <button class="btn btn--primary btn--block" type="submit"><svg class="ic" style="width:17px;height:17px"><use href="#i-max"/></svg>Отправить заказ</button>
       </form>
     </div>
   </div>
@@ -516,14 +516,14 @@
           </select>
         </div>
         <div class="field"><label for="b-note">Пожелания</label><textarea id="b-note" name="note" placeholder="Стол у окна, детский стул, торт…"></textarea></div>
-        <button class="btn btn--primary btn--block" type="submit"><svg class="ic" style="width:17px;height:17px"><use href="#i-max"/></svg>Отправить в MAX</button>
+        <button class="btn btn--primary btn--block" type="submit"><svg class="ic" style="width:17px;height:17px"><use href="#i-max"/></svg>Отправить заявку</button>
         <p class="small muted" style="margin-top:12px;text-align:center">Или позвоните: <a href="tel:+79056216277" style="color:var(--pom);font-weight:700">+7 905 621-62-77</a></p>
       </form>
     </div>
     <div class="modal__ok">
       <svg class="ic" style="width:46px;height:46px"><use href="#i-check"/></svg>
       <h3>Заявка готова!</h3>
-      <p class="sub" style="margin:10px 0 0">Текст заявки скопирован, MAX открыт — вставьте текст в чат и отправьте. Если не открылось, позвоните нам.</p>
+      <p class="sub" style="margin:10px 0 0">Заявка ушла в кафе. Мы перезвоним, подтвердим время и подскажем по меню. Если удобнее — позвоните сами.</p>
       <a class="btn btn--ghost" style="margin-top:20px" href="tel:+79056216277">Позвонить в кафе</a>
     </div>
   </div>

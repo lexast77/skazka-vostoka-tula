@@ -342,6 +342,20 @@ $('#cartFab').addEventListener('click', openDrawer);
 $$('[data-close-drawer]').forEach(b => b.addEventListener('click', closeDrawer));
 
 /* --------------------------- ОФОРМЛЕНИЕ ЗАКАЗА ----------------------- */
+/* Заказ уходит С САЙТА: POST /api/order → сервер отправляет его боту MAX.
+   Гостю не нужен мессенджер. Если сервер недоступен (например, статический
+   хостинг без Node), показываем запасной вариант — телефон и копию заказа. */
+async function apiPost(path, data) {
+  const r = await fetch(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  const json = await r.json().catch(() => ({}));
+  if (!r.ok || json.ok === false) throw new Error(json.error || ('http_' + r.status));
+  return json;
+}
+
 /* MAX не умеет открывать чат по номеру, как wa.me: используем экран «Отправить в MAX»
    и дублируем текст в буфер обмена, чтобы гость просто вставил его в чат. */
 function maxLink(text) {
@@ -362,7 +376,7 @@ function sendToMax(text, note) {
   toast(note || 'Текст скопирован — вставьте его в чат MAX');
 }
 
-$('#orderForm').addEventListener('submit', e => {
+$('#orderForm').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target;
   const name = f.name.value.trim();
@@ -372,20 +386,49 @@ $('#orderForm').addEventListener('submit', e => {
     (!name ? f.name : f.phone).focus();
     return;
   }
-  const lines = Object.entries(cart).map(([id, q]) => `• ${byId(id).name} × ${q} — ${money(byId(id).price * q)}`);
-  const time = f.pickupTime.value;
-  const note = f.note.value.trim();
 
-  const text =
-    `Здравствуйте! Заказ с сайта «Сказка Востока» (самовывоз).\n\n` +
-    lines.join('\n') + `\n\nИтого: ${money(cartSum())}\n\n` +
-    `Имя: ${name}\nТелефон: ${phone}\n` +
-    `Заберу: Льва Толстого, 82${time ? ', в ' + time : ''}` +
-    (note ? `\nКомментарий: ${note}` : '');
+  const items = Object.entries(cart).map(([id, q]) => {
+    const it = byId(id);
+    return { name: it.name, qty: q, sum: it.price * q };
+  });
+  const payload = {
+    items,
+    total: cartSum(),
+    name,
+    phone,
+    time: f.pickupTime.value,
+    comment: f.note.value.trim(),
+    page: location.href
+  };
 
-  sendToMax(text, 'Заказ скопирован — вставьте его в чат MAX и отправьте');
+  const btn = f.querySelector('button[type="submit"]');
+  const btnText = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'Отправляем…'; }
+
+  try {
+    const res = await apiPost('/api/order', payload);
+    cart = {};
+    const text = [
+      'Заказ с сайта «Сказка Востока»',
+      ...items.map(i => `• ${i.name} × ${i.qty} — ${i.sum} ₽`),
+      `Итого: ${payload.total} ₽`,
+      `Имя: ${name}`, `Телефон: ${phone}`,
+      `Самовывоз: Льва Толстого, 82${payload.time ? ', в ' + payload.time : ''}`
+    ].join('\n');
+    copyText(text);
+    saveCart();
+    f.reset();
+    closeDrawer();
+    toast(res.delivered
+      ? 'Заказ отправлен в кафе — мы свяжемся по телефону'
+      : 'Заказ сохранён, но связь с кафе не настроена — позвоните ' + PHONE_PRETTY);
+  } catch (err) {
+    toast('Не удалось отправить — позвоните ' + PHONE_PRETTY);
+    setTimeout(() => { window.location.href = 'tel:+79056216277'; }, 1200);
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = btnText; }
+  }
 });
-
 
 /* ------------------------------ БРОНЬ ------------------------------- */
 const modal = $('#booking');
@@ -411,7 +454,7 @@ function closeBooking() {
 $$('[data-open-booking]').forEach(b => b.addEventListener('click', () => openBooking(b.dataset.mode || 'table')));
 $$('[data-close-modal]').forEach(b => b.addEventListener('click', closeBooking));
 
-$('#bookingForm').addEventListener('submit', e => {
+$('#bookingForm').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target;
   const name = f.name.value.trim();
@@ -421,19 +464,34 @@ $('#bookingForm').addEventListener('submit', e => {
     (!name ? f.name : f.phone).focus();
     return;
   }
-  const text =
-    `Заявка с сайта «Сказка Востока»\n\n` +
-    `Имя: ${name}\nТелефон: ${phone}\n` +
-    (f.date.value ? `Дата: ${f.date.value.split('-').reverse().join('.')}\n` : '') +
-    `Время: ${f.time.value || '—'}\nГостей: ${f.guests.value}\nПовод: ${f.occ.value}\nПосадка: ${f.seat.value}` +
-    (f.note.value.trim() ? `\nПожелания: ${f.note.value.trim()}` : '');
-  sendToMax(text, 'Заявка скопирована — вставьте её в чат MAX');
-  modal.classList.add('is-sent');
-});
 
-document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
-  closeBooking(); closeDrawer();
+  const payload = {
+    name, phone,
+    date: f.date.value,
+    time: f.time.value,
+    guests: f.guests.value,
+    occasion: f.occ.value,
+    seat: f.seat.value,
+    comment: f.note.value.trim(),
+    page: location.href
+  };
+
+  const btn = f.querySelector('button[type="submit"]');
+  const btnText = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'Отправляем…'; }
+
+  try {
+    const res = await apiPost('/api/booking', payload);
+    if (res.delivered) {
+      modal.classList.add('is-sent');
+    } else {
+      toast('Заявка сохранена, но связь с кафе не настроена — позвоните ' + PHONE_PRETTY);
+    }
+  } catch (err) {
+    toast('Не удалось отправить — позвоните ' + PHONE_PRETTY);
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = btnText; }
+  }
 });
 
 /* ------------------------------ ШАПКА ------------------------------- */
