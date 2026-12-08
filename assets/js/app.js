@@ -4,6 +4,14 @@
    ========================================================================= */
 
 const PHONE = '+79056216277';
+
+/* ---------------- мессенджер MAX ----------------
+   Пока сайт на тестовом адресе, все заказы идут на тестовый номер.
+   После переезда на платный хостинг и смены домена — поменять местами:
+   MAX_PHONE = MAX_PHONE_CAFE. */
+const MAX_PHONE_CAFE = '+7 905 621-62-77';   // номер кафе (включить после переезда)
+const MAX_PHONE_TEST = '+7 920 792-05-04';   // тестовый номер (сейчас активен)
+const MAX_PHONE = MAX_PHONE_TEST;
 const PHONE_PRETTY = '+7 905 621-62-77';
 
 /* ------------------------------ МЕНЮ ---------------------------------- */
@@ -334,8 +342,24 @@ $('#cartFab').addEventListener('click', openDrawer);
 $$('[data-close-drawer]').forEach(b => b.addEventListener('click', closeDrawer));
 
 /* --------------------------- ОФОРМЛЕНИЕ ЗАКАЗА ----------------------- */
-function waLink(text) {
-  return `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+/* MAX не умеет открывать чат по номеру, как wa.me: используем экран «Отправить в MAX»
+   и дублируем текст в буфер обмена, чтобы гость просто вставил его в чат. */
+function maxLink(text) {
+  return `https://max.ru/:share?text=${encodeURIComponent(text)}`;
+}
+function copyText(t) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).catch(() => {});
+  const ta = document.createElement('textarea');
+  ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+  return Promise.resolve();
+}
+function sendToMax(text, note) {
+  copyText(text);
+  window.open(maxLink(text), '_blank');
+  toast(note || 'Текст скопирован — вставьте его в чат MAX');
 }
 
 $('#orderForm').addEventListener('submit', e => {
@@ -359,8 +383,7 @@ $('#orderForm').addEventListener('submit', e => {
     `Заберу: Льва Толстого, 82${time ? ', в ' + time : ''}` +
     (note ? `\nКомментарий: ${note}` : '');
 
-  window.open(waLink(text), '_blank');
-  toast('Заказ сформирован — отправьте его в WhatsApp');
+  sendToMax(text, 'Заказ скопирован — вставьте его в чат MAX и отправьте');
 });
 
 
@@ -404,7 +427,7 @@ $('#bookingForm').addEventListener('submit', e => {
     (f.date.value ? `Дата: ${f.date.value.split('-').reverse().join('.')}\n` : '') +
     `Время: ${f.time.value || '—'}\nГостей: ${f.guests.value}\nПовод: ${f.occ.value}\nПосадка: ${f.seat.value}` +
     (f.note.value.trim() ? `\nПожелания: ${f.note.value.trim()}` : '');
-  window.open(waLink(text), '_blank');
+  sendToMax(text, 'Заявка скопирована — вставьте её в чат MAX');
   modal.classList.add('is-sent');
 });
 
