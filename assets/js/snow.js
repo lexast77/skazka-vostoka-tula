@@ -12,8 +12,8 @@
   if (off || (!seasonal && !forced) || reduce) return;
 
   /* ------------------------------- шары ------------------------------- */
-  /* Шары вешаем только в свободные промежутки шапки: считаем реальные
-     прямоугольники ссылок и кнопок, чтобы не перекрывать логотип и меню. */
+  /* Гирлянда под шапкой: тонкая золотая нить по всей ширине и равномерно
+     подвешенные шары. Так они читаются как украшение, а не как случайные точки. */
   function ornaments() {
     var host = document.getElementById('ornaments');
     if (!host) return;
@@ -26,84 +26,70 @@
     ];
     var svgNS = 'http://www.w3.org/2000/svg';
 
-    function occupied() {
-      var header = document.querySelector('.header');
-      if (!header) return [];
-      var rects = [];
-      header.querySelectorAll('a, button').forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        if (r.width > 4 && r.height > 4 && r.top < 140) rects.push([r.left - 14, r.right + 14, el.textContent.trim().slice(0, 12)]);
-      });
-      return rects;
-    }
+    function ball(size, thread, pair, idx) {
+      var wrap = document.createElement('div');
+      wrap.className = 'ornament';
+      wrap.style.setProperty('--d', (5.5 + Math.random() * 3).toFixed(2) + 's');
+      wrap.style.setProperty('--dl', (-Math.random() * 6).toFixed(2) + 's');
 
-    function gaps(width, busy) {
-      busy = busy.slice().sort(function (a, b) { return a[0] - b[0]; });
-      var out = [], x = 0;
-      busy.forEach(function (b) {
-        if (b[0] > x) out.push([x, b[0]]);
-        x = Math.max(x, b[1]);
-      });
-      if (x < width) out.push([x, width]);
-      return out.filter(function (g) { return g[1] - g[0] > 46; });
+      var svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('width', size);
+      svg.setAttribute('height', thread + size + 6);
+      svg.setAttribute('viewBox', '0 0 ' + size + ' ' + (thread + size + 6));
+      svg.setAttribute('aria-hidden', 'true');
+
+      var gid = 'og' + idx;
+      svg.innerHTML =
+        '<defs><radialGradient id="' + gid + '" cx="35%" cy="28%" r="78%">' +
+          '<stop offset="0%" stop-color="#ffffff" stop-opacity=".8"/>' +
+          '<stop offset="26%" stop-color="' + pair[0] + '"/>' +
+          '<stop offset="100%" stop-color="' + pair[1] + '"/>' +
+        '</radialGradient></defs>' +
+        '<line x1="' + size / 2 + '" y1="0" x2="' + size / 2 + '" y2="' + (thread + 4) + '" stroke="#C9B48B" stroke-width="1"/>' +
+        '<rect x="' + (size / 2 - 3) + '" y="' + (thread + 2) + '" width="6" height="4.5" rx="1.4" fill="#C29B43"/>' +
+        '<circle cx="' + size / 2 + '" cy="' + (thread + size / 2 + 4) + '" r="' + (size / 2 - 1) + '" fill="url(#' + gid + ')"/>' +
+        '<ellipse cx="' + (size / 2 - size * 0.16) + '" cy="' + (thread + size * 0.36) + '" rx="' + (size * 0.16) + '" ry="' + (size * 0.1) + '" fill="#fff" opacity=".45"/>';
+      wrap.appendChild(svg);
+      return wrap;
     }
 
     function build() {
       host.innerHTML = '';
       var width = window.innerWidth;
-      var busy = occupied();
-      var list = gaps(width, busy);
-      var max = width < 720 ? 2 : 6;
-      var placed = 0;
+      if (width < 900) return;
 
-      list.forEach(function (g) {
-        var span = g[1] - g[0];
-        var count = span > 320 ? 3 : (span > 150 ? 2 : 1);
-        count = Math.min(count, max - placed);
-        for (var k = 0; k < count; k++) {
-          var size = 26 + Math.round(Math.random() * 18);
-          var thread = 26 + Math.round(Math.random() * 46);
-          var center = g[0] + span * (count === 1 ? 0.5 : (k + 0.5) / count);
-          var pair = palette[(placed + k) % palette.length];
+      var header = document.querySelector('.header');
+      var hh = header ? Math.round(header.getBoundingClientRect().height) : 90;
 
-          var wrap = document.createElement('div');
-          wrap.className = 'ornament';
-          wrap.style.left = Math.round(center - size / 2) + 'px';
-          wrap.style.setProperty('--d', (5.5 + Math.random() * 3.5).toFixed(2) + 's');
-          wrap.style.setProperty('--dl', (-Math.random() * 6).toFixed(2) + 's');
+      var line = document.createElement('i');
+      line.className = 'ornaments__thread';
+      line.style.top = (hh - 1) + 'px';
+      host.appendChild(line);
 
-          var svg = document.createElementNS(svgNS, 'svg');
-          svg.setAttribute('width', size);
-          svg.setAttribute('height', thread + size + 8);
-          svg.setAttribute('viewBox', '0 0 ' + size + ' ' + (thread + size + 8));
-          svg.setAttribute('aria-hidden', 'true');
+      /* не залезаем на первый блок героя: считаем, сколько места есть под шапкой */
+      var first = document.querySelector('.hero .eyebrow, .hero__eyebrow, .eyebrow, .hero h1');
+      var limit = first ? Math.round(first.getBoundingClientRect().top) - 13 : hh + 34;
 
-          var gid = 'og' + placed + '_' + k;
-          svg.innerHTML =
-            '<defs><radialGradient id="' + gid + '" cx="35%" cy="28%" r="78%">' +
-              '<stop offset="0%" stop-color="#ffffff" stop-opacity=".8"/>' +
-              '<stop offset="26%" stop-color="' + pair[0] + '"/>' +
-              '<stop offset="100%" stop-color="' + pair[1] + '"/>' +
-            '</radialGradient></defs>' +
-            '<line x1="' + size / 2 + '" y1="0" x2="' + size / 2 + '" y2="' + (thread + 4) + '" stroke="#C9B48B" stroke-width="1"/>' +
-            '<rect x="' + (size / 2 - 3) + '" y="' + (thread + 2) + '" width="6" height="5" rx="1.5" fill="#C29B43"/>' +
-            '<circle cx="' + size / 2 + '" cy="' + (thread + size / 2 + 4) + '" r="' + (size / 2 - 1) + '" fill="url(#' + gid + ')"/>' +
-            '<ellipse cx="' + (size / 2 - size * 0.16) + '" cy="' + (thread + size * 0.36) + '" rx="' + (size * 0.16) + '" ry="' + (size * 0.1) + '" fill="#fff" opacity=".45"/>';
-
-          wrap.appendChild(svg);
-          host.appendChild(wrap);
-          placed++;
-          if (placed >= max) break;
-        }
-      });
+      var count = Math.max(6, Math.min(12, Math.round(width / 150)));
+      var step = width / count;
+      for (var i = 0; i < count; i++) {
+        /* держим гирлянду в пределах ~30 px под шапкой, чтобы не задевать
+           контент героя на узких экранах */
+        var size = 13 + Math.round(Math.random() * 7);
+        var room = Math.max(0, limit - hh - size - 6);          /* сколько можно провисеть */
+        var thread = Math.min(3 + Math.round(Math.random() * 9), room);
+        var b = ball(size, thread, palette[i % palette.length], i);
+        b.style.left = Math.round(step * (i + 0.5) - size / 2) + 'px';
+        b.style.top = hh + 'px';
+        host.appendChild(b);
+      }
     }
 
     build();
     var t;
     window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(build, 250); }, { passive: true });
 
-    /* при прокрутке шапка становится плотной — убираем шары, чтобы не мешали */
-    var onScroll = function () { host.classList.toggle('is-hidden', window.scrollY > 40); };
+    var onScroll = function () { host.classList.toggle('is-hidden', window.scrollY > 24); };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }

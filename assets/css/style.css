@@ -670,6 +670,11 @@ h2 em,h1 em,h3 em{font-style:italic;color:var(--pom)}
   transition:opacity .3s ease, transform .3s ease;
 }
 .ornaments.is-hidden{opacity:0; transform:translateY(-16px)}
+.ornaments__thread{
+  position:absolute; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, rgba(194,155,67,0) 0%, #C29B43 6%, #E8D7AC 50%, #C29B43 94%, rgba(194,155,67,0) 100%);
+  opacity:.5;
+}
 .ornament{
   position:absolute; top:0;
   transform-origin:50% 0;
