@@ -653,6 +653,13 @@ h2 em,h1 em,h3 em{font-style:italic;color:var(--pom)}
   .drawer__panel{width:100%}
   .field-row{grid-template-columns:1fr}
 }
+
+.garland{
+  position:absolute; left:0; right:0; top:0; height:86px;
+  background:url(../img/garland.webp) repeat-x 0 0 / 640px 86px;
+  transform-origin:top left; pointer-events:none;
+}
+
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
   html{scroll-behavior:auto}
@@ -670,27 +677,10 @@ h2 em,h1 em,h3 em{font-style:italic;color:var(--pom)}
   transition:opacity .3s ease, transform .3s ease;
 }
 .ornaments.is-hidden{opacity:0; transform:translateY(-16px)}
-.ornaments__thread{
-  position:absolute; left:0; right:0; height:1px;
-  background:linear-gradient(90deg, rgba(194,155,67,0) 0%, #C29B43 6%, #E8D7AC 50%, #C29B43 94%, rgba(194,155,67,0) 100%);
-  opacity:.5;
-}
-.ornament{
-  position:absolute; top:0;
-  transform-origin:50% 0;
-  animation:ornSwing var(--d,7s) ease-in-out infinite;
-  animation-delay:var(--dl,0s);
-  will-change:transform;
-}
-.ornament svg{display:block; filter:drop-shadow(0 8px 12px rgba(15,46,39,.16))}
-@keyframes ornSwing{
-  0%,100%{transform:rotate(-4.5deg)}
   50%{transform:rotate(4.5deg)}
 }
 @media (max-width:720px){
-  .ornament svg{filter:drop-shadow(0 5px 8px rgba(15,46,39,.14))}
-}
+  }
 @media (prefers-reduced-motion:reduce){
-  .ornament{animation:none}
-  .snow{display:none}
+    .snow{display:none}
 }

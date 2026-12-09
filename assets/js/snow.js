@@ -11,83 +11,122 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (off || (!seasonal && !forced) || reduce) return;
 
-  /* ------------------------------- шары ------------------------------- */
-  /* Гирлянда под шапкой: тонкая золотая нить по всей ширине и равномерно
-     подвешенные шары. Так они читаются как украшение, а не как случайные точки. */
+  /* ------------------- ёлочная гирлянда и шары ------------------------ */
+  /* Гирлянда из еловых лап с золотыми звёздочками и стеклянными шарами —
+     по мотивам оформления lanset.ru, нарисована своим SVG в палитре бренда. */
   function ornaments() {
     var host = document.getElementById('ornaments');
     if (!host) return;
 
-    var palette = [
-      ['#A6182F', '#7E0F22'],   /* гранат */
-      ['#14503F', '#0B3027'],   /* изумруд */
-      ['#C29B43', '#8E6C25'],   /* золото */
-      ['#EFE3C8', '#C9B48B']    /* крем */
-    ];
-    var svgNS = 'http://www.w3.org/2000/svg';
+    var seed = 20261209;
+    function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+    function rr(a, b) { return a + rnd() * (b - a); }
+    function ri(a, b) { return Math.round(rr(a, b)); }
 
-    function ball(size, thread, pair, idx) {
-      var wrap = document.createElement('div');
-      wrap.className = 'ornament';
-      wrap.style.setProperty('--d', (5.5 + Math.random() * 3).toFixed(2) + 's');
-      wrap.style.setProperty('--dl', (-Math.random() * 6).toFixed(2) + 's');
+    var GREENS = ['#0F3A2C', '#14503F', '#1B6249', '#0C2E24', '#226E52'];
 
-      var svg = document.createElementNS(svgNS, 'svg');
-      svg.setAttribute('width', size);
-      svg.setAttribute('height', thread + size + 6);
-      svg.setAttribute('viewBox', '0 0 ' + size + ' ' + (thread + size + 6));
-      svg.setAttribute('aria-hidden', 'true');
+    function starPath(r) {
+      var p = [], inner = r * 0.42;
+      for (var i = 0; i < 10; i++) {
+        var rad = (Math.PI / 5) * i - Math.PI / 2;
+        var rad2 = i % 2 ? inner : r;
+        p.push((Math.cos(rad) * rad2).toFixed(2) + ',' + (Math.sin(rad) * rad2).toFixed(2));
+      }
+      return 'M' + p.join('L') + 'Z';
+    }
 
-      var gid = 'og' + idx;
-      svg.innerHTML =
-        '<defs><radialGradient id="' + gid + '" cx="35%" cy="28%" r="78%">' +
-          '<stop offset="0%" stop-color="#ffffff" stop-opacity=".8"/>' +
-          '<stop offset="26%" stop-color="' + pair[0] + '"/>' +
-          '<stop offset="100%" stop-color="' + pair[1] + '"/>' +
-        '</radialGradient></defs>' +
-        '<line x1="' + size / 2 + '" y1="0" x2="' + size / 2 + '" y2="' + (thread + 4) + '" stroke="#C9B48B" stroke-width="1"/>' +
-        '<rect x="' + (size / 2 - 3) + '" y="' + (thread + 2) + '" width="6" height="4.5" rx="1.4" fill="#C29B43"/>' +
-        '<circle cx="' + size / 2 + '" cy="' + (thread + size / 2 + 4) + '" r="' + (size / 2 - 1) + '" fill="url(#' + gid + ')"/>' +
-        '<ellipse cx="' + (size / 2 - size * 0.16) + '" cy="' + (thread + size * 0.36) + '" rx="' + (size * 0.16) + '" ry="' + (size * 0.1) + '" fill="#fff" opacity=".45"/>';
-      wrap.appendChild(svg);
-      return wrap;
+    /* еловая лапа: изогнутая ветка с иголками по обе стороны */
+    function sprig(x0, y0, len, angle, sag, scale) {
+      var out = [], steps = 22;
+      var a = angle * Math.PI / 180;
+      var dx = Math.cos(a), dy = Math.sin(a);
+      var pts = [];
+      for (var i = 0; i <= steps; i++) {
+        var t = i / steps;
+        pts.push([x0 + dx * len * t, y0 + dy * len * t + Math.sin(t * Math.PI * 0.9) * sag]);
+      }
+      /* осевая линия */
+      var spine = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+      for (var k = 1; k < pts.length; k++) spine += ' L' + pts[k][0].toFixed(1) + ' ' + pts[k][1].toFixed(1);
+      out.push('<path d="' + spine + '" stroke="#0B2A21" stroke-width="' + (1.6 * scale).toFixed(1) + '" fill="none" stroke-linecap="round"/>');
+
+      /* иголки */
+      for (var j = 1; j < pts.length - 1; j++) {
+        var t2 = j / (pts.length - 1);
+        var base = 1 - Math.pow(t2, 1.5);              /* к концу короче */
+        var nl = (16 + 10 * Math.sin(Math.PI * t2)) * base * scale * rr(0.8, 1.15);
+        if (nl < 4) continue;
+        var px = pts[j][0], py = pts[j][1];
+        for (var side = -1; side <= 1; side += 2) {
+          var na = a + side * (0.95 + rr(-0.12, 0.12)) - side * 0.12;  /* отклонение от оси */
+          var ex = px + Math.cos(na) * nl, ey = py + Math.sin(na) * nl;
+          out.push('<path d="M' + px.toFixed(1) + ' ' + py.toFixed(1) + ' Q' +
+            ((px + ex) / 2 + rr(-1.5, 1.5)).toFixed(1) + ' ' + ((py + ey) / 2).toFixed(1) + ' ' +
+            ex.toFixed(1) + ' ' + ey.toFixed(1) + '" stroke="' + GREENS[ri(0, GREENS.length - 1)] +
+            '" stroke-width="' + rr(1.5, 2.6).toFixed(1) + '" stroke-linecap="round" fill="none"/>');
+        }
+        /* мелкие иголки ближе к оси для плотности */
+        if (j % 2 === 0) {
+          var na2 = a + (j % 4 === 0 ? 1 : -1) * 0.35;
+          var ex2 = px + Math.cos(na2) * nl * 0.55, ey2 = py + Math.sin(na2) * nl * 0.55;
+          out.push('<path d="M' + px.toFixed(1) + ' ' + py.toFixed(1) + ' L' + ex2.toFixed(1) + ' ' + ey2.toFixed(1) +
+            '" stroke="' + GREENS[ri(0, GREENS.length - 1)] + '" stroke-width="' + rr(1.2, 1.8).toFixed(1) +
+            '" stroke-linecap="round"/>');
+        }
+      }
+      return out.join('');
+    }
+
+    function star(x, yTop, drop, size) {
+      var cy = yTop + drop;
+      return '<line x1="' + x + '" y1="' + yTop + '" x2="' + x + '" y2="' + cy.toFixed(1) + '" stroke="#D8BC7E" stroke-width="1"/>' +
+        '<path transform="translate(' + x + ',' + cy.toFixed(1) + ')" d="' + starPath(size) +
+        '" fill="#E9CE8F" stroke="#C29B43" stroke-width=".8"/>';
+    }
+
+    function ball(x, yTop, size, c1, c2, id) {
+      var cx = x, thread = 10, cy = yTop + thread + size / 2, r = size / 2 - 0.5;
+      return '<defs><radialGradient id="' + id + '" cx="34%" cy="30%" r="76%">' +
+          '<stop offset="0%" stop-color="#ffffff" stop-opacity=".9"/>' +
+          '<stop offset="22%" stop-color="' + c1 + '"/>' +
+          '<stop offset="100%" stop-color="' + c2 + '"/></radialGradient></defs>' +
+        '<line x1="' + cx + '" y1="' + yTop + '" x2="' + cx + '" y2="' + (yTop + 7) + '" stroke="#D8BC7E" stroke-width="1"/>' +
+        '<path d="M' + (cx - 7) + ' ' + (yTop + 10) + ' q-6 -5 -1 -8 q5 -2 7 4" fill="#D9AF4E" stroke="#B9922F" stroke-width=".6"/>' +
+        '<path d="M' + (cx + 7) + ' ' + (yTop + 10) + ' q6 -5 1 -8 q-5 -2 -7 4" fill="#D9AF4E" stroke="#B9922F" stroke-width=".6"/>' +
+        '<circle cx="' + cx + '" cy="' + (yTop + 7.5) + '" r="2.1" fill="#C29B43"/>' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="url(#' + id + ')"/>' +
+        '<path d="M' + (cx - r * 0.9) + ' ' + (cy - r * 0.5) + ' q' + (r * 0.3).toFixed(1) + ' -3.2 ' + (r * 0.45).toFixed(1) +
+          ' 0 q' + (r * 0.15).toFixed(1) + ' 3 ' + (r * 0.45).toFixed(1) + ' 0" stroke="#E4C583" stroke-width="1.5" fill="none" opacity=".95"/>' +
+        '<path d="M' + (cx - r * 0.9) + ' ' + (cy + r * 0.52) + ' q' + (r * 0.3).toFixed(1) + ' 3.2 ' + (r * 0.45).toFixed(1) +
+          ' 0 q' + (r * 0.15).toFixed(1) + ' -3 ' + (r * 0.45).toFixed(1) + ' 0" stroke="#E4C583" stroke-width="1.5" fill="none" opacity=".95"/>' +
+        '<ellipse cx="' + (cx - size * 0.17) + '" cy="' + (cy - size * 0.2) + '" rx="' + (size * 0.15) + '" ry="' + (size * 0.1) + '" fill="#fff" opacity=".5"/>';
     }
 
     function build() {
       host.innerHTML = '';
-      var width = window.innerWidth;
-      if (width < 900) return;
+      var width = document.documentElement.clientWidth || window.innerWidth;
+      if (width < 1160) return;
 
       var header = document.querySelector('.header');
-      var hh = header ? Math.round(header.getBoundingClientRect().height) : 90;
+      var hh = header ? Math.round(header.getBoundingClientRect().height) : 91;
 
-      var line = document.createElement('i');
-      line.className = 'ornaments__thread';
-      line.style.top = (hh - 1) + 'px';
-      host.appendChild(line);
-
-      /* не залезаем на первый блок героя: считаем, сколько места есть под шапкой */
+      /* если до первого блока героя мало места — уменьшаем гирлянду, а если
+         совсем тесно, не показываем вовсе */
       var first = document.querySelector('.hero .eyebrow, .hero__eyebrow, .eyebrow, .hero h1');
-      var limit = first ? Math.round(first.getBoundingClientRect().top) - 13 : hh + 34;
+      var limit = first ? Math.round(first.getBoundingClientRect().top) - 10 : hh + 96;
+      var scale = Math.min(1, (limit - hh) / 86);
+      if (scale < 0.72) return;
 
-      var count = Math.max(6, Math.min(12, Math.round(width / 150)));
-      var step = width / count;
-      for (var i = 0; i < count; i++) {
-        /* держим гирлянду в пределах ~30 px под шапкой, чтобы не задевать
-           контент героя на узких экранах */
-        var size = 13 + Math.round(Math.random() * 7);
-        var room = Math.max(0, limit - hh - size - 6);          /* сколько можно провисеть */
-        var thread = Math.min(3 + Math.round(Math.random() * 9), room);
-        var b = ball(size, thread, palette[i % palette.length], i);
-        b.style.left = Math.round(step * (i + 0.5) - size / 2) + 'px';
-        b.style.top = hh + 'px';
-        host.appendChild(b);
-      }
+      var band = document.createElement('div');
+      band.className = 'garland';
+      band.style.top = hh + 'px';
+      if (scale < 1) band.style.transform = 'scale(' + scale.toFixed(2) + ')';
+      host.appendChild(band);
     }
 
     build();
-    var t;
-    window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(build, 250); }, { passive: true });
+    var t2;
+    window.addEventListener('resize', function () { clearTimeout(t2); t2 = setTimeout(build, 250); }, { passive: true });
 
     var onScroll = function () { host.classList.toggle('is-hidden', window.scrollY > 24); };
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -114,13 +153,13 @@
       canvas.style.height = h + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      var target = Math.max(18, Math.min(90, Math.round(w / 22)));
+      var target = Math.max(16, Math.min(70, Math.round(w / 26)));
       flakes.length = 0;
       for (var i = 0; i < target; i++) flakes.push(make(true));
     }
 
     function make(anywhere) {
-      var r = 1.1 + Math.random() * 2.6;
+      var r = 2.2 + Math.random() * 5.2;
       return {
         x: Math.random() * w,
         y: anywhere ? Math.random() * h : -10,
