@@ -655,8 +655,8 @@ h2 em,h1 em,h3 em{font-style:italic;color:var(--pom)}
 }
 
 .garland{
-  position:absolute; left:0; right:0; top:0; height:86px;
-  background:url(../img/garland.webp) repeat-x 0 0 / 640px 86px;
+  position:absolute; left:0; right:0; top:0; height:75px;
+  background:url(../img/garland.webp) repeat-x 0 0 / 640px 74.5px;
   transform-origin:top left; pointer-events:none;
 }
 
