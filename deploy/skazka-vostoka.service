@@ -1,0 +1,22 @@
+[Unit]
+Description=Skazka Vostoka — сайт кафе и приём заказов
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/skazka-vostoka
+ExecStart=/usr/local/bin/node server.js
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+Environment=PORT=8081
+Environment=HOST=127.0.0.1
+NoNewPrivileges=true
+PrivateTmp=true
+ReadWritePaths=/opt/skazka-vostoka/data
+
+[Install]
+WantedBy=multi-user.target

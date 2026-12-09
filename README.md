@@ -184,28 +184,42 @@ assets/img/favicon.svg
 
 Сертификат Минцифры в `certs/russian_trusted_root_ca.pem` нужен только для MAX.
 
-### Деплой
+### Деплой на VPS (сделано)
 
-Нужен Node-хостинг: VPS (`tula-sfx.ru`), Node-тариф на reg.ru/Beget, Render/Railway.
-GitHub Pages — только витрина без приёма заказов. На сервере: `node server.js` под
-systemd/pm2, `.env` не в git.
+Сайт уже развёрнут на том же сервере, что и сервис-деск: **https://skazka.tula-sfx.ru**
+(194.154.31.74). Два сайта живут независимо:
 
-## Публикация
+| Сайт | Порт Node | systemd | nginx |
+|---|---|---|---|
+| tula-sfx.ru (сервис-деск) | 8080 | `sfx-service-desk` | `tula-sfx.ru.conf`, `sfx-service-desk.conf` |
+| skazka.tula-sfx.ru (кафе) | 8081 | `skazka-vostoka` | `skazka.tula-sfx.ru.conf` |
 
-Сайт живёт на GitHub Pages:
-**https://lexast77.github.io/skazka-vostoka-tula/**
-Репозиторий: https://github.com/lexast77/skazka-vostoka-tula
+Файлы конфигов — в `deploy/` (`nginx-skazka.conf`, `skazka-vostoka.service`).
 
-Обновление после правок:
-
+Установка с нуля:
 ```bash
-cd I:\HERMES\skazka-vostoka-tula
-git add -A
-git commit -m "правки"
-git push
+# каталог и служба
+sudo mkdir -p /opt/skazka-vostoka/data
+sudo cp -a . /opt/skazka-vostoka/     # кроме .git и data
+sudo chown -R www-data:www-data /opt/skazka-vostoka
+sudo cp deploy/skazka-vostoka.service /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now skazka-vostoka
+
+# nginx + сертификат
+sudo cp deploy/nginx-skazka.conf /etc/nginx/sites-available/skazka.tula-sfx.ru.conf
+sudo ln -sf /etc/nginx/sites-available/skazka.tula-sfx.ru.conf /etc/nginx/sites-enabled/
+sudo nginx -t && sudo systemctl reload nginx
+sudo certbot certonly --webroot -w /var/www/certbot -d skazka.tula-sfx.ru --agree-tos -m 114@sfx-tula.ru
 ```
 
-Pages пересобирается автоматически за 1–2 минуты. Правки в `index.html`, `assets/` — обычный `git push`.
+### Свой домен вместо поддомена
 
-Альтернатива без аккаунта — `netlify deploy --dir … --prod --allow-anonymous`: живёт 60 минут,
-токен подтверждения CLI не показывает, годится только для быстрого превью.
+1. Купить домен, прописать A-запись на `194.154.31.74` (или делегировать NS на
+   `ns1.tula-sfx.ru` / `ns2.tula-sfx.ru`).
+2. Добавить домен в `server_name` конфига nginx, перевыпустить сертификат:
+   `certbot certonly --webroot -w /var/www/certbot -d новый-домен.ru -d www.новый-домен.ru`.
+3. Прописать домен в `index.html` (canonical/og) и в `README`. Остальное не меняется.
+
+Ресурсы сервера: 1 vCPU, 2 ГБ RAM, 20 ГБ SSD. Кафе занимает ~16 МБ RAM и 8 МБ на диске,
+сервис-деску это не мешает.
+

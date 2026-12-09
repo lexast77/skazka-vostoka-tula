@@ -35,6 +35,7 @@ const crypto = require('crypto');
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT || 8080);
+const HOST = process.env.HOST || '0.0.0.0';
 
 const MAX_API = 'https://platform-api2.max.ru';
 
@@ -444,7 +445,7 @@ const server = http.createServer((req, res) => {
   send(res, 405, 'Method not allowed');
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, HOST, () => {
   console.log(`Сказка Востока: http://localhost:${PORT}`);
   console.log(`MAX: ${MAX_TOKEN ? 'токен задан' : 'токен НЕ задан'} · получатель: ${MAX_CHAT_ID ? 'chat ' + MAX_CHAT_ID : (MAX_USER_ID ? 'user ' + MAX_USER_ID : 'не задан')}`);
   const list = channels().map(([n]) => n);
