@@ -1,49 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="92" viewBox="0 0 640 92"><defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="75" viewBox="0 0 960 75"><defs>
   <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0%" stop-color="#F6E4B4"/><stop offset="55%" stop-color="#E3C078"/>
     <stop offset="100%" stop-color="#B98F2E"/>
   </linearGradient>
-</defs><path d="M0 7 Q 160 14 320 7 T 640 7" stroke="#D9BE84" stroke-width="1.6" fill="none" opacity=".95"/><g transform="translate(640,0)"><path d="M0 7 Q 160 14 320 7 T 640 7" stroke="#D9BE84" stroke-width="1.6" fill="none" opacity=".95"/></g><line x1="170.0" y1="7" x2="170.0" y2="40.0" stroke="#D9BE84" stroke-width=".9"/><path d="M170.00 40.00 L171.73 44.62 L176.66 44.84 L172.80 47.91 L174.11 52.66 L170.00 49.94 L165.89 52.66 L167.20 47.91 L163.34 44.84 L168.27 44.62 Z" fill="url(#gold)" stroke="#B98F2E" stroke-width=".7"/><line x1="300.0" y1="7" x2="300.0" y2="50.0" stroke="#D9BE84" stroke-width=".9"/><path d="M300.00 50.00 L301.48 53.96 L305.71 54.15 L302.40 56.78 L303.53 60.85 L300.00 58.52 L296.47 60.85 L297.60 56.78 L294.29 54.15 L298.52 53.96 Z" fill="url(#gold)" stroke="#B98F2E" stroke-width=".7"/><line x1="452.0" y1="7" x2="452.0" y2="38.0" stroke="#D9BE84" stroke-width=".9"/><path d="M452.00 38.00 L453.83 42.89 L459.04 43.11 L454.96 46.36 L456.35 51.39 L452.00 48.51 L447.65 51.39 L449.04 46.36 L444.96 43.11 L450.17 42.89 Z" fill="url(#gold)" stroke="#B98F2E" stroke-width=".7"/><line x1="566.0" y1="7" x2="566.0" y2="48.0" stroke="#D9BE84" stroke-width=".9"/><path d="M566.00 48.00 L567.53 52.09 L571.90 52.28 L568.48 55.00 L569.64 59.22 L566.00 56.80 L562.36 59.22 L563.52 55.00 L560.10 52.28 L564.47 52.09 Z" fill="url(#gold)" stroke="#B98F2E" stroke-width=".7"/><g transform="translate(-640,0)"><line x1="566.0" y1="7" x2="566.0" y2="48.0" stroke="#D9BE84" stroke-width=".9"/><path d="M566.00 48.00 L567.53 52.09 L571.90 52.28 L568.48 55.00 L569.64 59.22 L566.00 56.80 L562.36 59.22 L563.52 55.00 L560.10 52.28 L564.47 52.09 Z" fill="url(#gold)" stroke="#B98F2E" stroke-width=".7"/></g>
+</defs><path d="M0 7 Q 160 14 320 7 T 640 7" stroke="#D9BE84" stroke-width="1.6" fill="none" opacity=".95"/><g transform="translate(960,0)"><path d="M0 7 Q 160 14 320 7 T 640 7" stroke="#D9BE84" stroke-width="1.6" fill="none" opacity=".95"/></g><line x1="86.0" y1="7" x2="86.0" y2="52.0" stroke="#D9BE84" stroke-width=".9"/><path d="M86.00 52.00 L87.73 56.62 L92.66 56.84 L88.80 59.91 L90.11 64.66 L86.00 61.94 L81.89 64.66 L83.20 59.91 L79.34 56.84 L84.27 56.62 Z" fill="url(#gold)" stroke="#B98F2E" stroke-width=".7"/><g transform="translate(960,0)"><line x1="86.0" y1="7" x2="86.0" y2="52.0" stroke="#D9BE84" stroke-width=".9"/><path d="M86.00 52.00 L87.73 56.62 L92.66 56.84 L88.80 59.91 L90.11 64.66 L86.00 61.94 L81.89 64.66 L83.20 59.91 L79.34 56.84 L84.27 56.62 Z" fill="url(#gold)" stroke="#B98F2E" stroke-width=".7"/></g><line x1="190.0" y1="7" x2="190.0" y2="46.0" stroke="#D9BE84" stroke-width=".9"/><path d="M190.00 46.00 L191.73 50.62 L196.66 50.84 L192.80 53.91 L194.11 58.66 L190.00 55.94 L185.89 58.66 L187.20 53.91 L183.34 50.84 L188.27 50.62 Z" fill="url(#gold)" stroke="#B98F2E" stroke-width=".7"/><line x1="294.0" y1="7" x2="294.0" y2="40.0" stroke="#D9BE84" stroke-width=".9"/><path d="M294.00 40.00 L295.73 44.62 L300.66 44.84 L296.80 47.91 L298.11 52.66 L294.00 49.94 L289.89 52.66 L291.20 47.91 L287.34 44.84 L292.27 44.62 Z" fill="url(#gold)" stroke="#B98F2E" stroke-width=".7"/><line x1="398.0" y1="7" x2="398.0" y2="52.0" stroke="#D9BE84" stroke-width=".9"/><path d="M398.00 52.00 L399.73 56.62 L404.66 56.84 L400.80 59.91 L402.11 64.66 L398.00 61.94 L393.89 64.66 L395.20 59.91 L391.34 56.84 L396.27 56.62 Z" fill="url(#gold)" stroke="#B98F2E" stroke-width=".7"/><line x1="502.0" y1="7" x2="502.0" y2="46.0" stroke="#D9BE84" stroke-width=".9"/><path d="M502.00 46.00 L503.73 50.62 L508.66 50.84 L504.80 53.91 L506.11 58.66 L502.00 55.94 L497.89 58.66 L499.20 53.91 L495.34 50.84 L500.27 50.62 Z" fill="url(#gold)" stroke="#B98F2E" stroke-width=".7"/><line x1="606.0" y1="7" x2="606.0" y2="40.0" stroke="#D9BE84" stroke-width=".9"/><path d="M606.00 40.00 L607.73 44.62 L612.66 44.84 L608.80 47.91 L610.11 52.66 L606.00 49.94 L601.89 52.66 L603.20 47.91 L599.34 44.84 L604.27 44.62 Z" fill="url(#gold)" stroke="#B98F2E" stroke-width=".7"/><line x1="710.0" y1="7" x2="710.0" y2="52.0" stroke="#D9BE84" stroke-width=".9"/><path d="M710.00 52.00 L711.73 56.62 L716.66 56.84 L712.80 59.91 L714.11 64.66 L710.00 61.94 L705.89 64.66 L707.20 59.91 L703.34 56.84 L708.27 56.62 Z" fill="url(#gold)" stroke="#B98F2E" stroke-width=".7"/><line x1="814.0" y1="7" x2="814.0" y2="46.0" stroke="#D9BE84" stroke-width=".9"/><path d="M814.00 46.00 L815.73 50.62 L820.66 50.84 L816.80 53.91 L818.11 58.66 L814.00 55.94 L809.89 58.66 L811.20 53.91 L807.34 50.84 L812.27 50.62 Z" fill="url(#gold)" stroke="#B98F2E" stroke-width=".7"/><line x1="918.0" y1="7" x2="918.0" y2="40.0" stroke="#D9BE84" stroke-width=".9"/><path d="M918.00 40.00 L919.73 44.62 L924.66 44.84 L920.80 47.91 L922.11 52.66 L918.00 49.94 L913.89 52.66 L915.20 47.91 L911.34 44.84 L916.27 44.62 Z" fill="url(#gold)" stroke="#B98F2E" stroke-width=".7"/><g transform="translate(-960,0)"><line x1="918.0" y1="7" x2="918.0" y2="40.0" stroke="#D9BE84" stroke-width=".9"/><path d="M918.00 40.00 L919.73 44.62 L924.66 44.84 L920.80 47.91 L922.11 52.66 L918.00 49.94 L913.89 52.66 L915.20 47.91 L911.34 44.84 L916.27 44.62 Z" fill="url(#gold)" stroke="#B98F2E" stroke-width=".7"/></g>
 <g>
-  <line x1="26.0" y1="0" x2="26.0" y2="14.0" stroke="#CDB27A" stroke-width=".9"/>
-  <circle cx="26.0" cy="16.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
-  <rect x="23.4" y="18.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <line x1="24.0" y1="0" x2="24.0" y2="14.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="24.0" cy="16.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="21.4" y="18.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
   <defs>
     <radialGradient id="bg0" cx="32%" cy="26%" r="82%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
-      <stop offset="13%" stop-color="#A6182F" stop-opacity=".96"/>
-      <stop offset="52%" stop-color="#A6182F"/>
-      <stop offset="100%" stop-color="#5E0814"/>
+      <stop offset="13%" stop-color="#14503F" stop-opacity=".96"/>
+      <stop offset="52%" stop-color="#14503F"/>
+      <stop offset="100%" stop-color="#06201A"/>
     </radialGradient>
   </defs>
-  <ellipse cx="26.0" cy="57.0" rx="18.0" ry="5.6" fill="#3A2A12" opacity=".16"/>
-  <circle cx="26.0" cy="38.0" r="19.40" fill="url(#bg0)"/>
-  <circle cx="26.0" cy="38.0" r="19.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
-  <ellipse cx="26.0" cy="48.0" rx="18.4" ry="8.4" fill="#000" opacity=".16"/>
-  <ellipse cx="19.6" cy="31.2" rx="5.2" ry="2.8" fill="#fff" opacity=".5" transform="rotate(-30 26.0 38.0)"/>
-</g><g transform="translate(640,0)">
+  <ellipse cx="24.0" cy="57.0" rx="18.0" ry="5.6" fill="#3A2A12" opacity=".16"/>
+  <circle cx="24.0" cy="38.0" r="19.40" fill="url(#bg0)"/>
+  <circle cx="24.0" cy="38.0" r="19.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="24.0" cy="48.0" rx="18.4" ry="8.4" fill="#000" opacity=".16"/>
+  <ellipse cx="17.6" cy="31.2" rx="5.2" ry="2.8" fill="#fff" opacity=".5" transform="rotate(-30 24.0 38.0)"/>
+</g><g transform="translate(960,0)">
 <g>
-  <line x1="26.0" y1="0" x2="26.0" y2="14.0" stroke="#CDB27A" stroke-width=".9"/>
-  <circle cx="26.0" cy="16.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
-  <rect x="23.4" y="18.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <line x1="24.0" y1="0" x2="24.0" y2="14.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="24.0" cy="16.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="21.4" y="18.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
   <defs>
     <radialGradient id="bg0" cx="32%" cy="26%" r="82%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
-      <stop offset="13%" stop-color="#A6182F" stop-opacity=".96"/>
-      <stop offset="52%" stop-color="#A6182F"/>
-      <stop offset="100%" stop-color="#5E0814"/>
+      <stop offset="13%" stop-color="#14503F" stop-opacity=".96"/>
+      <stop offset="52%" stop-color="#14503F"/>
+      <stop offset="100%" stop-color="#06201A"/>
     </radialGradient>
   </defs>
-  <ellipse cx="26.0" cy="57.0" rx="18.0" ry="5.6" fill="#3A2A12" opacity=".16"/>
-  <circle cx="26.0" cy="38.0" r="19.40" fill="url(#bg0)"/>
-  <circle cx="26.0" cy="38.0" r="19.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
-  <ellipse cx="26.0" cy="48.0" rx="18.4" ry="8.4" fill="#000" opacity=".16"/>
-  <ellipse cx="19.6" cy="31.2" rx="5.2" ry="2.8" fill="#fff" opacity=".5" transform="rotate(-30 26.0 38.0)"/>
+  <ellipse cx="24.0" cy="57.0" rx="18.0" ry="5.6" fill="#3A2A12" opacity=".16"/>
+  <circle cx="24.0" cy="38.0" r="19.40" fill="url(#bg0)"/>
+  <circle cx="24.0" cy="38.0" r="19.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="24.0" cy="48.0" rx="18.4" ry="8.4" fill="#000" opacity=".16"/>
+  <ellipse cx="17.6" cy="31.2" rx="5.2" ry="2.8" fill="#fff" opacity=".5" transform="rotate(-30 24.0 38.0)"/>
 </g></g>
 <g>
-  <line x1="84.0" y1="0" x2="84.0" y2="26.0" stroke="#CDB27A" stroke-width=".9"/>
-  <circle cx="84.0" cy="28.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
-  <rect x="81.4" y="30.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <line x1="72.0" y1="0" x2="72.0" y2="26.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="72.0" cy="28.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="69.4" y="30.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
   <defs>
     <radialGradient id="bg1" cx="32%" cy="26%" r="82%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
@@ -52,16 +52,16 @@
       <stop offset="100%" stop-color="#06201A"/>
     </radialGradient>
   </defs>
-  <ellipse cx="84.0" cy="63.1" rx="15.3" ry="4.8" fill="#3A2A12" opacity=".16"/>
-  <circle cx="84.0" cy="47.0" r="16.40" fill="url(#bg1)"/>
-  <circle cx="84.0" cy="47.0" r="16.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
-  <ellipse cx="84.0" cy="55.5" rx="15.6" ry="7.1" fill="#000" opacity=".16"/>
-  <ellipse cx="78.6" cy="41.2" rx="4.4" ry="2.4" fill="#fff" opacity=".5" transform="rotate(-30 84.0 47.0)"/>
-</g><g transform="translate(640,0)">
+  <ellipse cx="72.0" cy="63.1" rx="15.3" ry="4.8" fill="#3A2A12" opacity=".16"/>
+  <circle cx="72.0" cy="47.0" r="16.40" fill="url(#bg1)"/>
+  <circle cx="72.0" cy="47.0" r="16.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="72.0" cy="55.5" rx="15.6" ry="7.1" fill="#000" opacity=".16"/>
+  <ellipse cx="66.6" cy="41.2" rx="4.4" ry="2.4" fill="#fff" opacity=".5" transform="rotate(-30 72.0 47.0)"/>
+</g><g transform="translate(960,0)">
 <g>
-  <line x1="84.0" y1="0" x2="84.0" y2="26.0" stroke="#CDB27A" stroke-width=".9"/>
-  <circle cx="84.0" cy="28.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
-  <rect x="81.4" y="30.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <line x1="72.0" y1="0" x2="72.0" y2="26.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="72.0" cy="28.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="69.4" y="30.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
   <defs>
     <radialGradient id="bg1" cx="32%" cy="26%" r="82%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
@@ -70,16 +70,16 @@
       <stop offset="100%" stop-color="#06201A"/>
     </radialGradient>
   </defs>
-  <ellipse cx="84.0" cy="63.1" rx="15.3" ry="4.8" fill="#3A2A12" opacity=".16"/>
-  <circle cx="84.0" cy="47.0" r="16.40" fill="url(#bg1)"/>
-  <circle cx="84.0" cy="47.0" r="16.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
-  <ellipse cx="84.0" cy="55.5" rx="15.6" ry="7.1" fill="#000" opacity=".16"/>
-  <ellipse cx="78.6" cy="41.2" rx="4.4" ry="2.4" fill="#fff" opacity=".5" transform="rotate(-30 84.0 47.0)"/>
+  <ellipse cx="72.0" cy="63.1" rx="15.3" ry="4.8" fill="#3A2A12" opacity=".16"/>
+  <circle cx="72.0" cy="47.0" r="16.40" fill="url(#bg1)"/>
+  <circle cx="72.0" cy="47.0" r="16.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="72.0" cy="55.5" rx="15.6" ry="7.1" fill="#000" opacity=".16"/>
+  <ellipse cx="66.6" cy="41.2" rx="4.4" ry="2.4" fill="#fff" opacity=".5" transform="rotate(-30 72.0 47.0)"/>
 </g></g>
 <g>
-  <line x1="140.0" y1="0" x2="140.0" y2="16.0" stroke="#CDB27A" stroke-width=".9"/>
-  <circle cx="140.0" cy="18.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
-  <rect x="137.4" y="20.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <line x1="120.0" y1="0" x2="120.0" y2="16.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="120.0" cy="18.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="117.4" y="20.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
   <defs>
     <radialGradient id="bg2" cx="32%" cy="26%" r="82%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
@@ -88,34 +88,52 @@
       <stop offset="100%" stop-color="#A98F63"/>
     </radialGradient>
   </defs>
-  <ellipse cx="140.0" cy="64.8" rx="20.7" ry="6.4" fill="#3A2A12" opacity=".16"/>
-  <circle cx="140.0" cy="43.0" r="22.40" fill="url(#bg2)"/>
-  <circle cx="140.0" cy="43.0" r="22.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
-  <ellipse cx="140.0" cy="54.5" rx="21.2" ry="9.7" fill="#000" opacity=".16"/>
-  <ellipse cx="132.6" cy="35.2" rx="6.0" ry="3.2" fill="#fff" opacity=".5" transform="rotate(-30 140.0 43.0)"/>
-</g>
+  <ellipse cx="120.0" cy="64.8" rx="20.7" ry="6.4" fill="#3A2A12" opacity=".16"/>
+  <circle cx="120.0" cy="43.0" r="22.40" fill="url(#bg2)"/>
+  <circle cx="120.0" cy="43.0" r="22.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="120.0" cy="54.5" rx="21.2" ry="9.7" fill="#000" opacity=".16"/>
+  <ellipse cx="112.6" cy="35.2" rx="6.0" ry="3.2" fill="#fff" opacity=".5" transform="rotate(-30 120.0 43.0)"/>
+</g><g transform="translate(960,0)">
 <g>
-  <line x1="200.0" y1="0" x2="200.0" y2="28.0" stroke="#CDB27A" stroke-width=".9"/>
-  <circle cx="200.0" cy="30.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
-  <rect x="197.4" y="32.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <line x1="120.0" y1="0" x2="120.0" y2="16.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="120.0" cy="18.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="117.4" y="20.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <defs>
+    <radialGradient id="bg2" cx="32%" cy="26%" r="82%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
+      <stop offset="13%" stop-color="#E9DCBE" stop-opacity=".96"/>
+      <stop offset="52%" stop-color="#E9DCBE"/>
+      <stop offset="100%" stop-color="#A98F63"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="120.0" cy="64.8" rx="20.7" ry="6.4" fill="#3A2A12" opacity=".16"/>
+  <circle cx="120.0" cy="43.0" r="22.40" fill="url(#bg2)"/>
+  <circle cx="120.0" cy="43.0" r="22.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="120.0" cy="54.5" rx="21.2" ry="9.7" fill="#000" opacity=".16"/>
+  <ellipse cx="112.6" cy="35.2" rx="6.0" ry="3.2" fill="#fff" opacity=".5" transform="rotate(-30 120.0 43.0)"/>
+</g></g>
+<g>
+  <line x1="168.0" y1="0" x2="168.0" y2="28.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="168.0" cy="30.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="165.4" y="32.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
   <defs>
     <radialGradient id="bg3" cx="32%" cy="26%" r="82%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
-      <stop offset="13%" stop-color="#C9A24A" stop-opacity=".96"/>
-      <stop offset="52%" stop-color="#C9A24A"/>
-      <stop offset="100%" stop-color="#7E5E1B"/>
+      <stop offset="13%" stop-color="#A6182F" stop-opacity=".96"/>
+      <stop offset="52%" stop-color="#A6182F"/>
+      <stop offset="100%" stop-color="#5E0814"/>
     </radialGradient>
   </defs>
-  <ellipse cx="200.0" cy="67.1" rx="16.2" ry="5.0" fill="#3A2A12" opacity=".16"/>
-  <circle cx="200.0" cy="50.0" r="17.40" fill="url(#bg3)"/>
-  <circle cx="200.0" cy="50.0" r="17.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
-  <ellipse cx="200.0" cy="59.0" rx="16.6" ry="7.6" fill="#000" opacity=".16"/>
-  <ellipse cx="194.2" cy="43.9" rx="4.7" ry="2.5" fill="#fff" opacity=".5" transform="rotate(-30 200.0 50.0)"/>
+  <ellipse cx="168.0" cy="67.1" rx="16.2" ry="5.0" fill="#3A2A12" opacity=".16"/>
+  <circle cx="168.0" cy="50.0" r="17.40" fill="url(#bg3)"/>
+  <circle cx="168.0" cy="50.0" r="17.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="168.0" cy="59.0" rx="16.6" ry="7.6" fill="#000" opacity=".16"/>
+  <ellipse cx="162.2" cy="43.9" rx="4.7" ry="2.5" fill="#fff" opacity=".5" transform="rotate(-30 168.0 50.0)"/>
 </g>
 <g>
-  <line x1="256.0" y1="0" x2="256.0" y2="14.0" stroke="#CDB27A" stroke-width=".9"/>
-  <circle cx="256.0" cy="16.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
-  <rect x="253.4" y="18.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <line x1="216.0" y1="0" x2="216.0" y2="14.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="216.0" cy="16.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="213.4" y="18.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
   <defs>
     <radialGradient id="bg4" cx="32%" cy="26%" r="82%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
@@ -124,16 +142,16 @@
       <stop offset="100%" stop-color="#5E0814"/>
     </radialGradient>
   </defs>
-  <ellipse cx="256.0" cy="59.0" rx="18.9" ry="5.9" fill="#3A2A12" opacity=".16"/>
-  <circle cx="256.0" cy="39.0" r="20.40" fill="url(#bg4)"/>
-  <circle cx="256.0" cy="39.0" r="20.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
-  <ellipse cx="256.0" cy="49.5" rx="19.3" ry="8.8" fill="#000" opacity=".16"/>
-  <ellipse cx="249.3" cy="31.9" rx="5.5" ry="2.9" fill="#fff" opacity=".5" transform="rotate(-30 256.0 39.0)"/>
+  <ellipse cx="216.0" cy="57.0" rx="18.0" ry="5.6" fill="#3A2A12" opacity=".16"/>
+  <circle cx="216.0" cy="38.0" r="19.40" fill="url(#bg4)"/>
+  <circle cx="216.0" cy="38.0" r="19.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="216.0" cy="48.0" rx="18.4" ry="8.4" fill="#000" opacity=".16"/>
+  <ellipse cx="209.6" cy="31.2" rx="5.2" ry="2.8" fill="#fff" opacity=".5" transform="rotate(-30 216.0 38.0)"/>
 </g>
 <g>
-  <line x1="314.0" y1="0" x2="314.0" y2="26.0" stroke="#CDB27A" stroke-width=".9"/>
-  <circle cx="314.0" cy="28.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
-  <rect x="311.4" y="30.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <line x1="264.0" y1="0" x2="264.0" y2="26.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="264.0" cy="28.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="261.4" y="30.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
   <defs>
     <radialGradient id="bg5" cx="32%" cy="26%" r="82%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
@@ -142,34 +160,34 @@
       <stop offset="100%" stop-color="#06201A"/>
     </radialGradient>
   </defs>
-  <ellipse cx="314.0" cy="63.1" rx="15.3" ry="4.8" fill="#3A2A12" opacity=".16"/>
-  <circle cx="314.0" cy="47.0" r="16.40" fill="url(#bg5)"/>
-  <circle cx="314.0" cy="47.0" r="16.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
-  <ellipse cx="314.0" cy="55.5" rx="15.6" ry="7.1" fill="#000" opacity=".16"/>
-  <ellipse cx="308.6" cy="41.2" rx="4.4" ry="2.4" fill="#fff" opacity=".5" transform="rotate(-30 314.0 47.0)"/>
+  <ellipse cx="264.0" cy="63.1" rx="15.3" ry="4.8" fill="#3A2A12" opacity=".16"/>
+  <circle cx="264.0" cy="47.0" r="16.40" fill="url(#bg5)"/>
+  <circle cx="264.0" cy="47.0" r="16.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="264.0" cy="55.5" rx="15.6" ry="7.1" fill="#000" opacity=".16"/>
+  <ellipse cx="258.6" cy="41.2" rx="4.4" ry="2.4" fill="#fff" opacity=".5" transform="rotate(-30 264.0 47.0)"/>
 </g>
 <g>
-  <line x1="368.0" y1="0" x2="368.0" y2="16.0" stroke="#CDB27A" stroke-width=".9"/>
-  <circle cx="368.0" cy="18.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
-  <rect x="365.4" y="20.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <line x1="312.0" y1="0" x2="312.0" y2="16.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="312.0" cy="18.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="309.4" y="20.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
   <defs>
     <radialGradient id="bg6" cx="32%" cy="26%" r="82%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
-      <stop offset="13%" stop-color="#E9DCBE" stop-opacity=".96"/>
-      <stop offset="52%" stop-color="#E9DCBE"/>
-      <stop offset="100%" stop-color="#A98F63"/>
+      <stop offset="13%" stop-color="#C9A24A" stop-opacity=".96"/>
+      <stop offset="52%" stop-color="#C9A24A"/>
+      <stop offset="100%" stop-color="#7E5E1B"/>
     </radialGradient>
   </defs>
-  <ellipse cx="368.0" cy="62.9" rx="19.8" ry="6.2" fill="#3A2A12" opacity=".16"/>
-  <circle cx="368.0" cy="42.0" r="21.40" fill="url(#bg6)"/>
-  <circle cx="368.0" cy="42.0" r="21.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
-  <ellipse cx="368.0" cy="53.0" rx="20.2" ry="9.2" fill="#000" opacity=".16"/>
-  <ellipse cx="361.0" cy="34.5" rx="5.7" ry="3.1" fill="#fff" opacity=".5" transform="rotate(-30 368.0 42.0)"/>
+  <ellipse cx="312.0" cy="64.8" rx="20.7" ry="6.4" fill="#3A2A12" opacity=".16"/>
+  <circle cx="312.0" cy="43.0" r="22.40" fill="url(#bg6)"/>
+  <circle cx="312.0" cy="43.0" r="22.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="312.0" cy="54.5" rx="21.2" ry="9.7" fill="#000" opacity=".16"/>
+  <ellipse cx="304.6" cy="35.2" rx="6.0" ry="3.2" fill="#fff" opacity=".5" transform="rotate(-30 312.0 43.0)"/>
 </g>
 <g>
-  <line x1="426.0" y1="0" x2="426.0" y2="28.0" stroke="#CDB27A" stroke-width=".9"/>
-  <circle cx="426.0" cy="30.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
-  <rect x="423.4" y="32.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <line x1="360.0" y1="0" x2="360.0" y2="28.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="360.0" cy="30.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="357.4" y="32.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
   <defs>
     <radialGradient id="bg7" cx="32%" cy="26%" r="82%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
@@ -178,135 +196,279 @@
       <stop offset="100%" stop-color="#7E5E1B"/>
     </radialGradient>
   </defs>
-  <ellipse cx="426.0" cy="67.1" rx="16.2" ry="5.0" fill="#3A2A12" opacity=".16"/>
-  <circle cx="426.0" cy="50.0" r="17.40" fill="url(#bg7)"/>
-  <circle cx="426.0" cy="50.0" r="17.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
-  <ellipse cx="426.0" cy="59.0" rx="16.6" ry="7.6" fill="#000" opacity=".16"/>
-  <ellipse cx="420.2" cy="43.9" rx="4.7" ry="2.5" fill="#fff" opacity=".5" transform="rotate(-30 426.0 50.0)"/>
+  <ellipse cx="360.0" cy="67.1" rx="16.2" ry="5.0" fill="#3A2A12" opacity=".16"/>
+  <circle cx="360.0" cy="50.0" r="17.40" fill="url(#bg7)"/>
+  <circle cx="360.0" cy="50.0" r="17.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="360.0" cy="59.0" rx="16.6" ry="7.6" fill="#000" opacity=".16"/>
+  <ellipse cx="354.2" cy="43.9" rx="4.7" ry="2.5" fill="#fff" opacity=".5" transform="rotate(-30 360.0 50.0)"/>
 </g>
 <g>
-  <line x1="480.0" y1="0" x2="480.0" y2="14.0" stroke="#CDB27A" stroke-width=".9"/>
-  <circle cx="480.0" cy="16.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
-  <rect x="477.4" y="18.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <line x1="408.0" y1="0" x2="408.0" y2="14.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="408.0" cy="16.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="405.4" y="18.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
   <defs>
     <radialGradient id="bg8" cx="32%" cy="26%" r="82%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
+      <stop offset="13%" stop-color="#A6182F" stop-opacity=".96"/>
+      <stop offset="52%" stop-color="#A6182F"/>
+      <stop offset="100%" stop-color="#5E0814"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="408.0" cy="57.0" rx="18.0" ry="5.6" fill="#3A2A12" opacity=".16"/>
+  <circle cx="408.0" cy="38.0" r="19.40" fill="url(#bg8)"/>
+  <circle cx="408.0" cy="38.0" r="19.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="408.0" cy="48.0" rx="18.4" ry="8.4" fill="#000" opacity=".16"/>
+  <ellipse cx="401.6" cy="31.2" rx="5.2" ry="2.8" fill="#fff" opacity=".5" transform="rotate(-30 408.0 38.0)"/>
+</g>
+<g>
+  <line x1="456.0" y1="0" x2="456.0" y2="26.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="456.0" cy="28.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="453.4" y="30.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <defs>
+    <radialGradient id="bg9" cx="32%" cy="26%" r="82%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
+      <stop offset="13%" stop-color="#E9DCBE" stop-opacity=".96"/>
+      <stop offset="52%" stop-color="#E9DCBE"/>
+      <stop offset="100%" stop-color="#A98F63"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="456.0" cy="63.1" rx="15.3" ry="4.8" fill="#3A2A12" opacity=".16"/>
+  <circle cx="456.0" cy="47.0" r="16.40" fill="url(#bg9)"/>
+  <circle cx="456.0" cy="47.0" r="16.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="456.0" cy="55.5" rx="15.6" ry="7.1" fill="#000" opacity=".16"/>
+  <ellipse cx="450.6" cy="41.2" rx="4.4" ry="2.4" fill="#fff" opacity=".5" transform="rotate(-30 456.0 47.0)"/>
+</g>
+<g>
+  <line x1="504.0" y1="0" x2="504.0" y2="16.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="504.0" cy="18.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="501.4" y="20.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <defs>
+    <radialGradient id="bg10" cx="32%" cy="26%" r="82%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
+      <stop offset="13%" stop-color="#E9DCBE" stop-opacity=".96"/>
+      <stop offset="52%" stop-color="#E9DCBE"/>
+      <stop offset="100%" stop-color="#A98F63"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="504.0" cy="64.8" rx="20.7" ry="6.4" fill="#3A2A12" opacity=".16"/>
+  <circle cx="504.0" cy="43.0" r="22.40" fill="url(#bg10)"/>
+  <circle cx="504.0" cy="43.0" r="22.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="504.0" cy="54.5" rx="21.2" ry="9.7" fill="#000" opacity=".16"/>
+  <ellipse cx="496.6" cy="35.2" rx="6.0" ry="3.2" fill="#fff" opacity=".5" transform="rotate(-30 504.0 43.0)"/>
+</g>
+<g>
+  <line x1="552.0" y1="0" x2="552.0" y2="28.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="552.0" cy="30.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="549.4" y="32.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <defs>
+    <radialGradient id="bg11" cx="32%" cy="26%" r="82%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
+      <stop offset="13%" stop-color="#C9A24A" stop-opacity=".96"/>
+      <stop offset="52%" stop-color="#C9A24A"/>
+      <stop offset="100%" stop-color="#7E5E1B"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="552.0" cy="67.1" rx="16.2" ry="5.0" fill="#3A2A12" opacity=".16"/>
+  <circle cx="552.0" cy="50.0" r="17.40" fill="url(#bg11)"/>
+  <circle cx="552.0" cy="50.0" r="17.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="552.0" cy="59.0" rx="16.6" ry="7.6" fill="#000" opacity=".16"/>
+  <ellipse cx="546.2" cy="43.9" rx="4.7" ry="2.5" fill="#fff" opacity=".5" transform="rotate(-30 552.0 50.0)"/>
+</g>
+<g>
+  <line x1="600.0" y1="0" x2="600.0" y2="14.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="600.0" cy="16.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="597.4" y="18.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <defs>
+    <radialGradient id="bg12" cx="32%" cy="26%" r="82%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
       <stop offset="13%" stop-color="#14503F" stop-opacity=".96"/>
       <stop offset="52%" stop-color="#14503F"/>
       <stop offset="100%" stop-color="#06201A"/>
     </radialGradient>
   </defs>
-  <ellipse cx="480.0" cy="59.0" rx="18.9" ry="5.9" fill="#3A2A12" opacity=".16"/>
-  <circle cx="480.0" cy="39.0" r="20.40" fill="url(#bg8)"/>
-  <circle cx="480.0" cy="39.0" r="20.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
-  <ellipse cx="480.0" cy="49.5" rx="19.3" ry="8.8" fill="#000" opacity=".16"/>
-  <ellipse cx="473.3" cy="31.9" rx="5.5" ry="2.9" fill="#fff" opacity=".5" transform="rotate(-30 480.0 39.0)"/>
+  <ellipse cx="600.0" cy="57.0" rx="18.0" ry="5.6" fill="#3A2A12" opacity=".16"/>
+  <circle cx="600.0" cy="38.0" r="19.40" fill="url(#bg12)"/>
+  <circle cx="600.0" cy="38.0" r="19.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="600.0" cy="48.0" rx="18.4" ry="8.4" fill="#000" opacity=".16"/>
+  <ellipse cx="593.6" cy="31.2" rx="5.2" ry="2.8" fill="#fff" opacity=".5" transform="rotate(-30 600.0 38.0)"/>
 </g>
 <g>
-  <line x1="536.0" y1="0" x2="536.0" y2="26.0" stroke="#CDB27A" stroke-width=".9"/>
-  <circle cx="536.0" cy="28.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
-  <rect x="533.4" y="30.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <line x1="648.0" y1="0" x2="648.0" y2="26.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="648.0" cy="28.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="645.4" y="30.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
   <defs>
-    <radialGradient id="bg9" cx="32%" cy="26%" r="82%">
+    <radialGradient id="bg13" cx="32%" cy="26%" r="82%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
-      <stop offset="13%" stop-color="#A6182F" stop-opacity=".96"/>
-      <stop offset="52%" stop-color="#A6182F"/>
-      <stop offset="100%" stop-color="#5E0814"/>
+      <stop offset="13%" stop-color="#14503F" stop-opacity=".96"/>
+      <stop offset="52%" stop-color="#14503F"/>
+      <stop offset="100%" stop-color="#06201A"/>
     </radialGradient>
   </defs>
-  <ellipse cx="536.0" cy="63.1" rx="15.3" ry="4.8" fill="#3A2A12" opacity=".16"/>
-  <circle cx="536.0" cy="47.0" r="16.40" fill="url(#bg9)"/>
-  <circle cx="536.0" cy="47.0" r="16.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
-  <ellipse cx="536.0" cy="55.5" rx="15.6" ry="7.1" fill="#000" opacity=".16"/>
-  <ellipse cx="530.6" cy="41.2" rx="4.4" ry="2.4" fill="#fff" opacity=".5" transform="rotate(-30 536.0 47.0)"/>
-</g><g transform="translate(-640,0)">
+  <ellipse cx="648.0" cy="63.1" rx="15.3" ry="4.8" fill="#3A2A12" opacity=".16"/>
+  <circle cx="648.0" cy="47.0" r="16.40" fill="url(#bg13)"/>
+  <circle cx="648.0" cy="47.0" r="16.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="648.0" cy="55.5" rx="15.6" ry="7.1" fill="#000" opacity=".16"/>
+  <ellipse cx="642.6" cy="41.2" rx="4.4" ry="2.4" fill="#fff" opacity=".5" transform="rotate(-30 648.0 47.0)"/>
+</g>
 <g>
-  <line x1="536.0" y1="0" x2="536.0" y2="26.0" stroke="#CDB27A" stroke-width=".9"/>
-  <circle cx="536.0" cy="28.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
-  <rect x="533.4" y="30.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <line x1="696.0" y1="0" x2="696.0" y2="16.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="696.0" cy="18.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="693.4" y="20.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
   <defs>
-    <radialGradient id="bg9" cx="32%" cy="26%" r="82%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
-      <stop offset="13%" stop-color="#A6182F" stop-opacity=".96"/>
-      <stop offset="52%" stop-color="#A6182F"/>
-      <stop offset="100%" stop-color="#5E0814"/>
-    </radialGradient>
-  </defs>
-  <ellipse cx="536.0" cy="63.1" rx="15.3" ry="4.8" fill="#3A2A12" opacity=".16"/>
-  <circle cx="536.0" cy="47.0" r="16.40" fill="url(#bg9)"/>
-  <circle cx="536.0" cy="47.0" r="16.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
-  <ellipse cx="536.0" cy="55.5" rx="15.6" ry="7.1" fill="#000" opacity=".16"/>
-  <ellipse cx="530.6" cy="41.2" rx="4.4" ry="2.4" fill="#fff" opacity=".5" transform="rotate(-30 536.0 47.0)"/>
-</g></g>
-<g>
-  <line x1="588.0" y1="0" x2="588.0" y2="16.0" stroke="#CDB27A" stroke-width=".9"/>
-  <circle cx="588.0" cy="18.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
-  <rect x="585.4" y="20.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
-  <defs>
-    <radialGradient id="bg10" cx="32%" cy="26%" r="82%">
+    <radialGradient id="bg14" cx="32%" cy="26%" r="82%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
       <stop offset="13%" stop-color="#E9DCBE" stop-opacity=".96"/>
       <stop offset="52%" stop-color="#E9DCBE"/>
       <stop offset="100%" stop-color="#A98F63"/>
     </radialGradient>
   </defs>
-  <ellipse cx="588.0" cy="62.9" rx="19.8" ry="6.2" fill="#3A2A12" opacity=".16"/>
-  <circle cx="588.0" cy="42.0" r="21.40" fill="url(#bg10)"/>
-  <circle cx="588.0" cy="42.0" r="21.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
-  <ellipse cx="588.0" cy="53.0" rx="20.2" ry="9.2" fill="#000" opacity=".16"/>
-  <ellipse cx="581.0" cy="34.5" rx="5.7" ry="3.1" fill="#fff" opacity=".5" transform="rotate(-30 588.0 42.0)"/>
-</g><g transform="translate(-640,0)">
+  <ellipse cx="696.0" cy="64.8" rx="20.7" ry="6.4" fill="#3A2A12" opacity=".16"/>
+  <circle cx="696.0" cy="43.0" r="22.40" fill="url(#bg14)"/>
+  <circle cx="696.0" cy="43.0" r="22.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="696.0" cy="54.5" rx="21.2" ry="9.7" fill="#000" opacity=".16"/>
+  <ellipse cx="688.6" cy="35.2" rx="6.0" ry="3.2" fill="#fff" opacity=".5" transform="rotate(-30 696.0 43.0)"/>
+</g>
 <g>
-  <line x1="588.0" y1="0" x2="588.0" y2="16.0" stroke="#CDB27A" stroke-width=".9"/>
-  <circle cx="588.0" cy="18.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
-  <rect x="585.4" y="20.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <line x1="744.0" y1="0" x2="744.0" y2="28.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="744.0" cy="30.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="741.4" y="32.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
   <defs>
-    <radialGradient id="bg10" cx="32%" cy="26%" r="82%">
+    <radialGradient id="bg15" cx="32%" cy="26%" r="82%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
-      <stop offset="13%" stop-color="#E9DCBE" stop-opacity=".96"/>
-      <stop offset="52%" stop-color="#E9DCBE"/>
-      <stop offset="100%" stop-color="#A98F63"/>
+      <stop offset="13%" stop-color="#A6182F" stop-opacity=".96"/>
+      <stop offset="52%" stop-color="#A6182F"/>
+      <stop offset="100%" stop-color="#5E0814"/>
     </radialGradient>
   </defs>
-  <ellipse cx="588.0" cy="62.9" rx="19.8" ry="6.2" fill="#3A2A12" opacity=".16"/>
-  <circle cx="588.0" cy="42.0" r="21.40" fill="url(#bg10)"/>
-  <circle cx="588.0" cy="42.0" r="21.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
-  <ellipse cx="588.0" cy="53.0" rx="20.2" ry="9.2" fill="#000" opacity=".16"/>
-  <ellipse cx="581.0" cy="34.5" rx="5.7" ry="3.1" fill="#fff" opacity=".5" transform="rotate(-30 588.0 42.0)"/>
+  <ellipse cx="744.0" cy="67.1" rx="16.2" ry="5.0" fill="#3A2A12" opacity=".16"/>
+  <circle cx="744.0" cy="50.0" r="17.40" fill="url(#bg15)"/>
+  <circle cx="744.0" cy="50.0" r="17.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="744.0" cy="59.0" rx="16.6" ry="7.6" fill="#000" opacity=".16"/>
+  <ellipse cx="738.2" cy="43.9" rx="4.7" ry="2.5" fill="#fff" opacity=".5" transform="rotate(-30 744.0 50.0)"/>
+</g>
+<g>
+  <line x1="792.0" y1="0" x2="792.0" y2="14.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="792.0" cy="16.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="789.4" y="18.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <defs>
+    <radialGradient id="bg16" cx="32%" cy="26%" r="82%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
+      <stop offset="13%" stop-color="#A6182F" stop-opacity=".96"/>
+      <stop offset="52%" stop-color="#A6182F"/>
+      <stop offset="100%" stop-color="#5E0814"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="792.0" cy="57.0" rx="18.0" ry="5.6" fill="#3A2A12" opacity=".16"/>
+  <circle cx="792.0" cy="38.0" r="19.40" fill="url(#bg16)"/>
+  <circle cx="792.0" cy="38.0" r="19.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="792.0" cy="48.0" rx="18.4" ry="8.4" fill="#000" opacity=".16"/>
+  <ellipse cx="785.6" cy="31.2" rx="5.2" ry="2.8" fill="#fff" opacity=".5" transform="rotate(-30 792.0 38.0)"/>
+</g>
+<g>
+  <line x1="840.0" y1="0" x2="840.0" y2="26.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="840.0" cy="28.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="837.4" y="30.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <defs>
+    <radialGradient id="bg17" cx="32%" cy="26%" r="82%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
+      <stop offset="13%" stop-color="#14503F" stop-opacity=".96"/>
+      <stop offset="52%" stop-color="#14503F"/>
+      <stop offset="100%" stop-color="#06201A"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="840.0" cy="63.1" rx="15.3" ry="4.8" fill="#3A2A12" opacity=".16"/>
+  <circle cx="840.0" cy="47.0" r="16.40" fill="url(#bg17)"/>
+  <circle cx="840.0" cy="47.0" r="16.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="840.0" cy="55.5" rx="15.6" ry="7.1" fill="#000" opacity=".16"/>
+  <ellipse cx="834.6" cy="41.2" rx="4.4" ry="2.4" fill="#fff" opacity=".5" transform="rotate(-30 840.0 47.0)"/>
+</g><g transform="translate(-960,0)">
+<g>
+  <line x1="840.0" y1="0" x2="840.0" y2="26.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="840.0" cy="28.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="837.4" y="30.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <defs>
+    <radialGradient id="bg17" cx="32%" cy="26%" r="82%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
+      <stop offset="13%" stop-color="#14503F" stop-opacity=".96"/>
+      <stop offset="52%" stop-color="#14503F"/>
+      <stop offset="100%" stop-color="#06201A"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="840.0" cy="63.1" rx="15.3" ry="4.8" fill="#3A2A12" opacity=".16"/>
+  <circle cx="840.0" cy="47.0" r="16.40" fill="url(#bg17)"/>
+  <circle cx="840.0" cy="47.0" r="16.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="840.0" cy="55.5" rx="15.6" ry="7.1" fill="#000" opacity=".16"/>
+  <ellipse cx="834.6" cy="41.2" rx="4.4" ry="2.4" fill="#fff" opacity=".5" transform="rotate(-30 840.0 47.0)"/>
 </g></g>
 <g>
-  <line x1="632.0" y1="0" x2="632.0" y2="28.0" stroke="#CDB27A" stroke-width=".9"/>
-  <circle cx="632.0" cy="30.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
-  <rect x="629.4" y="32.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <line x1="888.0" y1="0" x2="888.0" y2="16.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="888.0" cy="18.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="885.4" y="20.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
   <defs>
-    <radialGradient id="bg11" cx="32%" cy="26%" r="82%">
+    <radialGradient id="bg18" cx="32%" cy="26%" r="82%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
       <stop offset="13%" stop-color="#C9A24A" stop-opacity=".96"/>
       <stop offset="52%" stop-color="#C9A24A"/>
       <stop offset="100%" stop-color="#7E5E1B"/>
     </radialGradient>
   </defs>
-  <ellipse cx="632.0" cy="65.2" rx="15.3" ry="4.8" fill="#3A2A12" opacity=".16"/>
-  <circle cx="632.0" cy="49.0" r="16.40" fill="url(#bg11)"/>
-  <circle cx="632.0" cy="49.0" r="16.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
-  <ellipse cx="632.0" cy="57.5" rx="15.6" ry="7.1" fill="#000" opacity=".16"/>
-  <ellipse cx="626.6" cy="43.2" rx="4.4" ry="2.4" fill="#fff" opacity=".5" transform="rotate(-30 632.0 49.0)"/>
-</g><g transform="translate(-640,0)">
+  <ellipse cx="888.0" cy="64.8" rx="20.7" ry="6.4" fill="#3A2A12" opacity=".16"/>
+  <circle cx="888.0" cy="43.0" r="22.40" fill="url(#bg18)"/>
+  <circle cx="888.0" cy="43.0" r="22.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="888.0" cy="54.5" rx="21.2" ry="9.7" fill="#000" opacity=".16"/>
+  <ellipse cx="880.6" cy="35.2" rx="6.0" ry="3.2" fill="#fff" opacity=".5" transform="rotate(-30 888.0 43.0)"/>
+</g><g transform="translate(-960,0)">
 <g>
-  <line x1="632.0" y1="0" x2="632.0" y2="28.0" stroke="#CDB27A" stroke-width=".9"/>
-  <circle cx="632.0" cy="30.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
-  <rect x="629.4" y="32.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <line x1="888.0" y1="0" x2="888.0" y2="16.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="888.0" cy="18.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="885.4" y="20.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
   <defs>
-    <radialGradient id="bg11" cx="32%" cy="26%" r="82%">
+    <radialGradient id="bg18" cx="32%" cy="26%" r="82%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
       <stop offset="13%" stop-color="#C9A24A" stop-opacity=".96"/>
       <stop offset="52%" stop-color="#C9A24A"/>
       <stop offset="100%" stop-color="#7E5E1B"/>
     </radialGradient>
   </defs>
-  <ellipse cx="632.0" cy="65.2" rx="15.3" ry="4.8" fill="#3A2A12" opacity=".16"/>
-  <circle cx="632.0" cy="49.0" r="16.40" fill="url(#bg11)"/>
-  <circle cx="632.0" cy="49.0" r="16.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
-  <ellipse cx="632.0" cy="57.5" rx="15.6" ry="7.1" fill="#000" opacity=".16"/>
-  <ellipse cx="626.6" cy="43.2" rx="4.4" ry="2.4" fill="#fff" opacity=".5" transform="rotate(-30 632.0 49.0)"/>
+  <ellipse cx="888.0" cy="64.8" rx="20.7" ry="6.4" fill="#3A2A12" opacity=".16"/>
+  <circle cx="888.0" cy="43.0" r="22.40" fill="url(#bg18)"/>
+  <circle cx="888.0" cy="43.0" r="22.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="888.0" cy="54.5" rx="21.2" ry="9.7" fill="#000" opacity=".16"/>
+  <ellipse cx="880.6" cy="35.2" rx="6.0" ry="3.2" fill="#fff" opacity=".5" transform="rotate(-30 888.0 43.0)"/>
+</g></g>
+<g>
+  <line x1="936.0" y1="0" x2="936.0" y2="28.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="936.0" cy="30.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="933.4" y="32.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <defs>
+    <radialGradient id="bg19" cx="32%" cy="26%" r="82%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
+      <stop offset="13%" stop-color="#C9A24A" stop-opacity=".96"/>
+      <stop offset="52%" stop-color="#C9A24A"/>
+      <stop offset="100%" stop-color="#7E5E1B"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="936.0" cy="67.1" rx="16.2" ry="5.0" fill="#3A2A12" opacity=".16"/>
+  <circle cx="936.0" cy="50.0" r="17.40" fill="url(#bg19)"/>
+  <circle cx="936.0" cy="50.0" r="17.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="936.0" cy="59.0" rx="16.6" ry="7.6" fill="#000" opacity=".16"/>
+  <ellipse cx="930.2" cy="43.9" rx="4.7" ry="2.5" fill="#fff" opacity=".5" transform="rotate(-30 936.0 50.0)"/>
+</g><g transform="translate(-960,0)">
+<g>
+  <line x1="936.0" y1="0" x2="936.0" y2="28.0" stroke="#CDB27A" stroke-width=".9"/>
+  <circle cx="936.0" cy="30.0" r="2.6" fill="none" stroke="#C9A24A" stroke-width="1.1"/>
+  <rect x="933.4" y="32.0" width="5.2" height="4.2" rx="1.2" fill="#C9A24A"/>
+  <defs>
+    <radialGradient id="bg19" cx="32%" cy="26%" r="82%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
+      <stop offset="13%" stop-color="#C9A24A" stop-opacity=".96"/>
+      <stop offset="52%" stop-color="#C9A24A"/>
+      <stop offset="100%" stop-color="#7E5E1B"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="936.0" cy="67.1" rx="16.2" ry="5.0" fill="#3A2A12" opacity=".16"/>
+  <circle cx="936.0" cy="50.0" r="17.40" fill="url(#bg19)"/>
+  <circle cx="936.0" cy="50.0" r="17.40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.1"/>
+  <ellipse cx="936.0" cy="59.0" rx="16.6" ry="7.6" fill="#000" opacity=".16"/>
+  <ellipse cx="930.2" cy="43.9" rx="4.7" ry="2.5" fill="#fff" opacity=".5" transform="rotate(-30 936.0 50.0)"/>
 </g></g></svg>

@@ -114,7 +114,7 @@
          совсем тесно, не показываем вовсе */
       var first = document.querySelector('.hero .eyebrow, .hero__eyebrow, .eyebrow, .hero h1');
       var limit = first ? Math.round(first.getBoundingClientRect().top) - 10 : hh + 96;
-      var scale = Math.min(1, (limit - hh) / 75);
+      var scale = Math.min(1, (limit - hh) / 78);
       if (scale < 0.72) return;
 
       var band = document.createElement('div');

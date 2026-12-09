@@ -9,7 +9,9 @@
 import math
 import random
 
-W, H = 640, 92
+import os
+W = int(os.environ.get('GARLAND_W', 640))
+H = int(os.environ.get('GARLAND_H', 92))
 random.seed(20261209)
 
 GREENS = ["#0A241C", "#0F3A2C", "#14503F", "#1B6249", "#247A59", "#2E8A66"]
@@ -120,27 +122,21 @@ def build():
         add(x, sprig(x, 9, ln, ang, sag, 1.2, width=1.4))
 
     # звёздочки
-    for x, drop, r in [(170, 40, 7.0), (300, 50, 6.0), (452, 38, 7.4), (566, 48, 6.2)]:
+    stars = [(x, 40 + (x % 3) * 6, 6.2 + (x % 4) * 0.4) for x in range(int(W * 0.09), W, 104)]
+    for x, drop, r in stars:
         add(x, '<line x1="%.1f" y1="7" x2="%.1f" y2="%.1f" stroke="#D9BE84" stroke-width=".9"/>' % (x, x, drop)
             + star(x, drop + r, r))
 
-    # шары — плотный ряд
-    balls = [
-        (26, 10, 40, "#A6182F", "#5E0814"),
-        (84, 22, 34, "#14503F", "#06201A"),
-        (140, 12, 46, "#E9DCBE", "#A98F63"),
-        (200, 24, 36, "#C9A24A", "#7E5E1B"),
-        (256, 10, 42, "#A6182F", "#5E0814"),
-        (314, 22, 34, "#14503F", "#06201A"),
-        (368, 12, 44, "#E9DCBE", "#A98F63"),
-        (426, 24, 36, "#C9A24A", "#7E5E1B"),
-        (480, 10, 42, "#14503F", "#06201A"),
-        (536, 22, 34, "#A6182F", "#5E0814"),
-        (588, 12, 44, "#E9DCBE", "#A98F63"),
-        (632, 24, 34, "#C9A24A", "#7E5E1B"),
-    ]
-    for i, (x, y, sz, c1, c2) in enumerate(balls):
-        add(x, ball(x, y, sz, c1, c2, i))
+    # шары — плотный ряд, позиции считаем от ширины
+    cols = [("#A6182F", "#5E0814"), ("#14503F", "#06201A"), ("#E9DCBE", "#A98F63"), ("#C9A24A", "#7E5E1B")]
+    step = 66
+    n = max(6, int(W / step))
+    for i in range(n):
+        x = (i + 0.5) * (W / n)
+        sz = [38, 32, 44, 34][i % 4]
+        y0 = [10, 22, 12, 24][i % 4]
+        c1, c2 = cols[(i + (1 if i % 3 == 0 else 0)) % 4]
+        add(x, ball(x, y0, sz, c1, c2, i))
 
     # бесшовность: элементы у краёв дублируем со сдвигом на ширину плитки
     for x, markup in parts:
