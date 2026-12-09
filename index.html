@@ -34,6 +34,10 @@
 </head>
 <body>
 
+<!-- ======= Зимнее оформление: снег и шары (assets/js/snow.js) ======= -->
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
+<div class="ornaments" id="ornaments" aria-hidden="true"></div>
+
 <!-- ======= SVG-спрайт иконок ======= -->
 <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
@@ -536,5 +540,6 @@
 <div class="toast" id="toast" role="status"><svg class="ic"><use href="#i-check"/></svg><span id="toastText">Добавлено</span></div>
 
 <script src="assets/js/app.js"></script>
+<script src="assets/js/snow.js" defer></script>
 </body>
 </html>

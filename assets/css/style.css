@@ -658,3 +658,34 @@ h2 em,h1 em,h3 em{font-style:italic;color:var(--pom)}
   html{scroll-behavior:auto}
   [data-reveal]{opacity:1;transform:none}
 }
+
+/* ======================= Зимнее оформление ======================= */
+.snow{
+  position:fixed; inset:0; width:100%; height:100%;
+  z-index:3; pointer-events:none;
+}
+.ornaments{
+  position:fixed; top:0; left:0; right:0; height:0;
+  z-index:110; pointer-events:none;
+  transition:opacity .3s ease, transform .3s ease;
+}
+.ornaments.is-hidden{opacity:0; transform:translateY(-16px)}
+.ornament{
+  position:absolute; top:0;
+  transform-origin:50% 0;
+  animation:ornSwing var(--d,7s) ease-in-out infinite;
+  animation-delay:var(--dl,0s);
+  will-change:transform;
+}
+.ornament svg{display:block; filter:drop-shadow(0 8px 12px rgba(15,46,39,.16))}
+@keyframes ornSwing{
+  0%,100%{transform:rotate(-4.5deg)}
+  50%{transform:rotate(4.5deg)}
+}
+@media (max-width:720px){
+  .ornament svg{filter:drop-shadow(0 5px 8px rgba(15,46,39,.14))}
+}
+@media (prefers-reduced-motion:reduce){
+  .ornament{animation:none}
+  .snow{display:none}
+}
