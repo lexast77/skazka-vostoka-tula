@@ -241,3 +241,26 @@ sudo certbot certonly --webroot -w /var/www/certbot -d skazka.tula-sfx.ru --agre
 
 Гирлянда с шарами (`assets/img/garland.webp`, `tools/make-garland.py`) из вёрстки убрана,
 но файлы оставлены — можно вернуть к следующему сезону.
+
+## Боевой адрес: https://skazka-vostoka.bar
+
+Домен куплен на nic.ru, DNS делегирован на `ns1.tula-sfx.ru` / `ns2.tula-sfx.ru`
+(зона — `deploy/dns/skazka-vostoka.bar.zone`, живёт в `/etc/nsd/zones/`).
+Сертификат Let's Encrypt на `skazka-vostoka.bar` + `www` (до 10.03.2027, автопродление).
+
+| Адрес | Что делает |
+|---|---|
+| `https://skazka-vostoka.bar` | сайт кафе (nginx → 127.0.0.1:8081) |
+| `https://www.skazka-vostoka.bar` | то же самое |
+| `http://skazka-vostoka.bar` | 301 на https |
+| `https://skazka.tula-sfx.ru` | 301 на новый домен (старый адрес) |
+| `https://tula-sfx.ru` | сервис-деск, не тронут |
+
+Конфиг nginx — `deploy/nginx-skazka-vostoka-bar.conf`.
+В `index.html` прописаны `canonical`, `og:url`, абсолютный `og:image` на новый домен.
+
+### Если нужен ещё поддомен
+1. добавить запись в `/etc/nsd/zones/skazka-vostoka.bar.zone` и поднять serial;
+2. `nsd-control reload skazka-vostoka.bar`;
+3. добавить `server_name` в конфиг nginx и выпустить сертификат
+   `certbot certonly --webroot -w /var/www/certbot -d имя.skazka-vostoka.bar`.
