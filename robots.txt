@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /data/
+
+User-agent: Yandex
+Allow: /
+Disallow: /api/
+Disallow: /data/
+
+Sitemap: https://skazka-vostoka.bar/sitemap.xml

@@ -264,3 +264,34 @@ sudo certbot certonly --webroot -w /var/www/certbot -d skazka.tula-sfx.ru --agre
 2. `nsd-control reload skazka-vostoka.bar`;
 3. добавить `server_name` в конфиг nginx и выпустить сертификат
    `certbot certonly --webroot -w /var/www/certbot -d имя.skazka-vostoka.bar`.
+
+
+## Поисковая оптимизация (SEO)
+
+Сделано в коде:
+
+- `robots.txt` — открыт для всех, закрыты `/api/` и `/data/`, указан `Sitemap`.
+- `sitemap.xml` — главная страница с `lastmod` (обновлять при крупных правках).
+- **JSON-LD `Restaurant`** в `<head>`: название, адрес, телефон, часы, кухня, средний чек,
+  оплата, бронь, `hasMenu` с **всеми 119 позициями и ценами** по 8 разделам — это даёт
+  поисковикам меню и локальные данные без рендера JS.
+- `title` и `description` переписаны под локальные запросы («кафе азербайджанской кухни
+  в Туле, Льва Толстого 82»), добавлены `geo.region`, `geo.placename`,
+  `robots: index,follow,max-image-preview:large`.
+- `<noscript>` — адрес, телефон, часы, кухня для роботов и посетителей без JS.
+- У изображений есть `width/height` (нет скачков вёрстки), у hero — `fetchpriority="high"`.
+
+Что делается в панелях (нужны аккаунты владельца):
+
+1. **Яндекс.Вебмастер** — `webmaster.yandex.ru` → «Добавить сайт» → способ «Мета-тег»,
+   прислать код, я вставлю в `<head>`; затем «Индексирование → Переобход страниц».
+2. **Google Search Console** — `search.google.com/search-console` → «HTML-тег», код мне.
+3. **Яндекс.Бизнес** (`business.yandex.ru`) — карточка кафе: адрес, телефон, часы, ссылка
+   на сайт, фото. Для запросов «кафе Тула» карточка важнее сайта.
+4. **2GIS** (`2gis.ru`, карточка 70000001034209815) и **Google Business Profile** —
+   добавить ссылку на сайт, часы и фото; следить, чтобы телефон/адрес/часы совпадали
+   с сайтом (NAP-консистентность).
+5. Отзывы на картах — главный фактор локальной выдачи.
+
+Проверка структурных данных: `search.google.com/test/rich-results`,
+`webmaster.yandex.ru/tools/microtest/`.
