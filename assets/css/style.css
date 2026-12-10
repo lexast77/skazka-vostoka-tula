@@ -421,6 +421,11 @@ h2 em,h1 em,h3 em{font-style:italic;color:var(--pom)}
   font-size:clamp(44px,4.6vw,64px);font-weight:600;line-height:.86;
   letter-spacing:-.02em;color:var(--pom);
 }
+.halls-info__num small{
+  font-size:.3em;font-weight:600;letter-spacing:.04em;
+  margin-left:.24em;vertical-align:.3em;color:var(--muted);
+  font-family:'Manrope',sans-serif;text-transform:none;
+}
 .halls-info__item b{
   display:block;margin-top:12px;font-size:12px;letter-spacing:.14em;
   text-transform:uppercase;font-weight:800;color:var(--ink);
