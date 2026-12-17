@@ -4,14 +4,6 @@
    ========================================================================= */
 
 const PHONE = '+79056216277';
-
-/* ---------------- мессенджер MAX ----------------
-   Пока сайт на тестовом адресе, все заказы идут на тестовый номер.
-   После переезда на платный хостинг и смены домена — поменять местами:
-   MAX_PHONE = MAX_PHONE_CAFE. */
-const MAX_PHONE_CAFE = '+7 905 621-62-77';   // рабочий номер кафе
-const MAX_PHONE_TEST = '+7 920 792-05-04';   // тестовый (на случай отладки)
-const MAX_PHONE = MAX_PHONE_CAFE;
 const PHONE_PRETTY = '+7 905 621-62-77';
 
 /* ------------------------------ МЕНЮ ---------------------------------- */
@@ -341,26 +333,11 @@ function closeDrawer() {
 $('#cartFab').addEventListener('click', openDrawer);
 $$('[data-close-drawer]').forEach(b => b.addEventListener('click', closeDrawer));
 
-/* --------------------------- ОФОРМЛЕНИЕ ЗАКАЗА ----------------------- */
-/* Заказ уходит С САЙТА: POST /api/order → сервер отправляет его боту MAX.
-   Гостю не нужен мессенджер. Если сервер недоступен (например, статический
-   хостинг без Node), показываем запасной вариант — телефон и копию заказа. */
-async function apiPost(path, data) {
-  const r = await fetch(path, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data)
-  });
-  const json = await r.json().catch(() => ({}));
-  if (!r.ok || json.ok === false) throw new Error(json.error || ('http_' + r.status));
-  return json;
-}
-
-/* MAX не умеет открывать чат по номеру, как wa.me: используем экран «Отправить в MAX»
-   и дублируем текст в буфер обмена, чтобы гость просто вставил его в чат. */
-function maxLink(text) {
-  return `https://max.ru/:share?text=${encodeURIComponent(text)}`;
-}
+/* --------------------- ЗАКАЗ — ТОЛЬКО ПО ТЕЛЕФОНУ ------------------- */
+/* Хозяин кафе просит принимать заказы звонком: чаты и боты не нужны.
+   Гость собирает корзину, нажимает «Позвонить и заказать» и диктует
+   заказ оператору. Кнопка «Скопировать» кладёт список в буфер —
+   чтобы продиктовать с экрана или отправить СМС. */
 function copyText(t) {
   if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).catch(() => {});
   const ta = document.createElement('textarea');
@@ -370,81 +347,42 @@ function copyText(t) {
   ta.remove();
   return Promise.resolve();
 }
-function sendToMax(text, note) {
-  copyText(text);
-  window.open(maxLink(text), '_blank');
-  toast(note || 'Текст скопирован — вставьте его в чат MAX');
+
+function orderText() {
+  const entries = Object.entries(cart);
+  if (!entries.length) return '';
+  const lines = entries.map(([id, q]) => {
+    const it = byId(id);
+    return `• ${it.name} × ${q} — ${it.price * q} ₽`;
+  });
+  return [
+    'Заказ в кафе «Сказка Востока»',
+    ...lines,
+    `Итого: ${cartSum()} ₽`,
+    'Самовывоз: Тула, ул. Льва Толстого, 82'
+  ].join('\n');
 }
 
-$('#orderForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = e.target;
-  const name = f.name.value.trim();
-  const phone = f.phone.value.trim();
-  if (!name || phone.replace(/\D/g, '').length < 6) {
-    toast('Укажите имя и телефон');
-    (!name ? f.name : f.phone).focus();
-    return;
-  }
-
-  const items = Object.entries(cart).map(([id, q]) => {
-    const it = byId(id);
-    return { name: it.name, qty: q, sum: it.price * q };
-  });
-  const payload = {
-    items,
-    total: cartSum(),
-    name,
-    phone,
-    time: f.pickupTime.value,
-    comment: f.note.value.trim(),
-    page: location.href
-  };
-
-  const btn = f.querySelector('button[type="submit"]');
-  const btnText = btn ? btn.innerHTML : '';
-  if (btn) { btn.disabled = true; btn.textContent = 'Отправляем…'; }
-
-  try {
-    const res = await apiPost('/api/order', payload);
-    cart = {};
-    const text = [
-      'Заказ с сайта «Сказка Востока»',
-      ...items.map(i => `• ${i.name} × ${i.qty} — ${i.sum} ₽`),
-      `Итого: ${payload.total} ₽`,
-      `Имя: ${name}`, `Телефон: ${phone}`,
-      `Самовывоз: Льва Толстого, 82${payload.time ? ', в ' + payload.time : ''}`
-    ].join('\n');
-    copyText(text);
-    saveCart();
-    f.reset();
-    closeDrawer();
-    toast(res.delivered
-      ? 'Заказ отправлен в кафе — мы свяжемся по телефону'
-      : 'Заказ сохранён, но связь с кафе не настроена — позвоните ' + PHONE_PRETTY);
-  } catch (err) {
-    toast('Не удалось отправить — позвоните ' + PHONE_PRETTY);
-    setTimeout(() => { window.location.href = 'tel:+79056216277'; }, 1200);
-  } finally {
-    if (btn) { btn.disabled = false; btn.innerHTML = btnText; }
-  }
+const orderCopyBtn = $('#orderCopy');
+if (orderCopyBtn) orderCopyBtn.addEventListener('click', () => {
+  const t = orderText();
+  if (!t) return;
+  copyText(t);
+  toast('Список блюд скопирован — продиктуйте его по телефону');
 });
 
 /* ------------------------------ БРОНЬ ------------------------------- */
 const modal = $('#booking');
 function openBooking(mode = 'table') {
-  modal.classList.remove('is-sent');
   const isBanquet = mode === 'banquet';
   $('#bookingEyebrow').textContent = isBanquet ? 'Банкет' : 'Бронирование';
   $('#bookingTitle').textContent = isBanquet ? 'Обсудить банкет' : 'Забронировать стол';
   $('#bookingSub').textContent = isBanquet
-    ? 'Оставьте контакты — соберём меню, посчитаем смету и предложим зал.'
-    : 'Оставьте имя и телефон — перезвоним, подтвердим время и подскажем по меню.';
-  if (isBanquet) $('#b-occ').value = 'Банкет';
+    ? 'Банкеты, свадьбы и корпоративы — по телефону: соберём меню, посчитаем смету и предложим зал.'
+    : 'Стол или кабинет бронируются по телефону — скажите дату, время и число гостей.';
   modal.classList.add('is-open');
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
-  setTimeout(() => $('#b-name').focus(), 120);
 }
 function closeBooking() {
   modal.classList.remove('is-open');
@@ -453,46 +391,6 @@ function closeBooking() {
 }
 $$('[data-open-booking]').forEach(b => b.addEventListener('click', () => openBooking(b.dataset.mode || 'table')));
 $$('[data-close-modal]').forEach(b => b.addEventListener('click', closeBooking));
-
-$('#bookingForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = e.target;
-  const name = f.name.value.trim();
-  const phone = f.phone.value.trim();
-  if (!name || phone.replace(/\D/g, '').length < 6) {
-    toast('Укажите имя и телефон');
-    (!name ? f.name : f.phone).focus();
-    return;
-  }
-
-  const payload = {
-    name, phone,
-    date: f.date.value,
-    time: f.time.value,
-    guests: f.guests.value,
-    occasion: f.occ.value,
-    seat: f.seat.value,
-    comment: f.note.value.trim(),
-    page: location.href
-  };
-
-  const btn = f.querySelector('button[type="submit"]');
-  const btnText = btn ? btn.innerHTML : '';
-  if (btn) { btn.disabled = true; btn.textContent = 'Отправляем…'; }
-
-  try {
-    const res = await apiPost('/api/booking', payload);
-    if (res.delivered) {
-      modal.classList.add('is-sent');
-    } else {
-      toast('Заявка сохранена, но связь с кафе не настроена — позвоните ' + PHONE_PRETTY);
-    }
-  } catch (err) {
-    toast('Не удалось отправить — позвоните ' + PHONE_PRETTY);
-  } finally {
-    if (btn) { btn.disabled = false; btn.innerHTML = btnText; }
-  }
-});
 
 /* ------------------------------ ШАПКА ------------------------------- */
 const header = $('#header');

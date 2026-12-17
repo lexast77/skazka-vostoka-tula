@@ -609,7 +609,7 @@ h2 em,h1 em,h3 em{font-style:italic;color:var(--pom)}
 
 /* ---------- toast ---------- */
 .toast{
-  position:fixed;left:50%;bottom:30px;transform:translate(-50%,140%);z-index:230;
+  position:fixed;left:50%;bottom:30px;transform:translate(-50%,140%);z-index:230;pointer-events:none;
   background:var(--green);color:var(--cream);padding:13px 22px;border-radius:999px;
   font-size:13px;font-weight:600;box-shadow:var(--shadow-md);transition:transform .45s var(--ease);
   display:flex;align-items:center;gap:10px;
