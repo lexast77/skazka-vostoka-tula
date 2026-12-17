@@ -392,32 +392,43 @@ async function handleBooking(req, res) {
 
 /* ------------------------------ статика -------------------------------- */
 
-function serveStatic(req, res, urlPath) {
-  let rel = decodeURIComponent(urlPath.split('?')[0]);
+/* Что вообще можно отдавать наружу (белый список). Всё остальное — 404:
+   data/ (меню, заказы, хеш пароля), server.js, .env, tools/, deploy/, README и т.п. */
+const PUBLIC_FILES = new Set([
+  '/index.html', '/robots.txt', '/sitemap.xml', '/site.webmanifest',
+  '/yandex_32ad5865fa5c9aa7.html'
+]);
+
+/* Путь запроса → канонический путь (схлопывает //, ./ и .., режет %00 и обратные слэши) */
+function publicPath(rawUrl) {
+  let rel;
+  try { rel = decodeURIComponent(String(rawUrl).split('?')[0]); } catch (e) { return null; }
+  if (rel.indexOf('\0') !== -1) return null;
+  rel = rel.replace(/\\/g, '/');
+  rel = path.posix.normalize(rel);
   if (rel === '/' || rel === '') rel = '/index.html';
   if (rel === '/admin' || rel === '/admin/') rel = '/admin/index.html';
+  return rel;
+}
 
-  /* наружу не отдаём служебное: данные заказов, пароли, конфиг, git, скрипты, документацию */
-  const low = rel.toLowerCase();
-  if (rel.includes('..') || low.startsWith('/data') || low.includes('/.env') || rel.startsWith('/.') ||
-      low.startsWith('/tools') || low.startsWith('/deploy') || low.startsWith('/certs') ||
-      low === '/server.js' || low === '/package.json' || low === '/package-lock.json' ||
-      low === '/readme.md' || low === '/.env.example' || low.startsWith('/.git')) {
-    return send(res, 404, 'Not found');
-  }
+function isPublic(rel) {
+  if (!rel) return false;
+  if (PUBLIC_FILES.has(rel)) return true;
+  return rel.startsWith('/assets/') || rel.startsWith('/admin/');
+}
+
+function serveStatic(req, res, urlPath) {
+  const rel = publicPath(urlPath);
+  if (!isPublic(rel)) return send(res, 404, 'Not found');
 
   const file = path.normalize(path.join(ROOT, rel));
-  if (!file.startsWith(ROOT)) return send(res, 403, 'Forbidden');
+  if (!file.startsWith(ROOT + path.sep)) return send(res, 404, 'Not found');
 
-  /* главная отдаётся с внедрённым меню (window.__MENU_DATA__ + JSON-LD) */
+  /* главная отдаётся с внедрённым меню (JSON-LD + /api/menu.js) */
   if (rel === '/index.html') return serveIndex(res, file);
 
   fs.stat(file, (err, st) => {
-    if (err || !st.isFile()) {
-      // SPA-фолбэк для красивых адресов
-      if (!path.extname(file)) return serveStatic(req, res, '/index.html');
-      return send(res, 404, 'Not found');
-    }
+    if (err || !st.isFile()) return send(res, 404, 'Not found');
     const ext = path.extname(file).toLowerCase();
     const type = MIME[ext] || 'application/octet-stream';
     const cache = /\.(webp|png|jpg|jpeg|svg|css|js|woff2)$/.test(ext)
@@ -429,7 +440,6 @@ function serveStatic(req, res, urlPath) {
     fs.createReadStream(file).pipe(res);
   });
 }
-
 
 /* ============================ МЕНЮ + АДМИНКА ============================ */
 /*
@@ -519,7 +529,12 @@ function isAdmin(req) {
 }
 
 function clientIp(req) {
-  return String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || (req.socket && req.socket.remoteAddress) || '';
+  /* X-Real-IP всегда ставит наш nginx ($remote_addr); X-Forwarded-For от клиента подделывается,
+     поэтому из него берём ПОСЛЕДНИЙ адрес (его дописала прокси), а не первый */
+  const real = String(req.headers['x-real-ip'] || '').trim();
+  if (real) return real;
+  const xff = String(req.headers['x-forwarded-for'] || '').split(',').map(x => x.trim()).filter(Boolean);
+  return xff.length ? xff[xff.length - 1] : ((req.socket && req.socket.remoteAddress) || '');
 }
 
 /* защита от перебора пароля: 8 попыток за 10 минут → пауза 15 минут */
@@ -616,7 +631,7 @@ function applyMenuLd(html, menu) {
         offers: { '@type': 'Offer', price: String(i.price), priceCurrency: 'RUB' }
       }))
     }));
-    return html.replace(m[0], () => '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>');
+    return html.replace(m[0], () => '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>');
   } catch (e) { return html; }
 }
 
@@ -626,8 +641,7 @@ function serveIndex(res, file) {
   try { html = fs.readFileSync(file, 'utf8'); } catch (e) { return send(res, 500, 'index read error'); }
   const menu = loadMenu();
   if (menu) {
-    const data = JSON.stringify(publicMenu(menu)).replace(/</g, '\\u003c');
-    html = html.replace('<script src="assets/js/app.js', () => '<script>window.__MENU_DATA__=' + data + ';</script>\n<script src="assets/js/app.js');
+    html = html.replace('<script src="assets/js/app.js', () => '<script src="/api/menu.js"></script>\n<script src="assets/js/app.js');
     html = applyMenuLd(html, menu);
   }
   const buf = Buffer.from(html, 'utf8');
@@ -686,8 +700,25 @@ const server = http.createServer((req, res) => {
 
   const path0 = url.split('?')[0];
 
-  if (req.method === 'POST' && url === '/api/order') return handleOrder(req, res);
-  if (req.method === 'POST' && url === '/api/booking') return handleBooking(req, res);
+  /* заказы и бронь теперь только по телефону: старые POST-эндпоинты выключены,
+     пока в окружении явно не включён флаг ENABLE_LEGACY_ORDER_API=1 */
+  if (req.method === 'POST' && (url === '/api/order' || url === '/api/booking')) {
+    if (process.env.ENABLE_LEGACY_ORDER_API !== '1') return send(res, 410, { ok: false, error: 'gone' });
+    return url === '/api/order' ? handleOrder(req, res) : handleBooking(req, res);
+  }
+
+  /* меню для главной: отдаётся отдельным скриптом, чтобы в HTML не было inline-JS
+     (нужно для строгого CSP script-src 'self') */
+  if (req.method === 'GET' && path0 === '/api/menu.js') {
+    const m = loadMenu();
+    const payload = 'window.__MENU_DATA__=' + (m ? JSON.stringify(publicMenu(m)).replace(/</g, '\\u003c') : 'null') + ';';
+    res.writeHead(200, {
+      'Content-Type': 'application/javascript; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'Content-Length': Buffer.byteLength(payload)
+    });
+    return res.end(payload);
+  }
 
   /* ---- публичное меню ---- */
   if (req.method === 'GET' && path0 === '/api/menu') {
@@ -713,37 +744,17 @@ const server = http.createServer((req, res) => {
   if (path0 === '/api/admin/menu' && req.method === 'PUT') return adminSaveMenu(req, res);
   if (path0 === '/api/admin/password' && req.method === 'POST') return adminChangePassword(req, res);
 
-  if (req.method === 'GET' && url === '/api/health') {
-    return send(res, 200, {
-      ok: true,
-      channels: channels().map(([name]) => name),
-      max: {
-        token: Boolean(MAX_TOKEN),
-        recipient: MAX_CHAT_ID ? 'chat' : (MAX_USER_ID ? 'user' : null),
-        configured: Boolean(MAX_TOKEN && (MAX_USER_ID || MAX_CHAT_ID))
-      },
-      vk: { configured: Boolean(VK_TOKEN && VK_PEER_IDS.length), peers: VK_PEER_IDS.length },
-      sms: { configured: Boolean(SMSRU_API_ID && SMSRU_TO.length), recipients: SMSRU_TO.length },
-      tg: { configured: Boolean(TG_TOKEN && TG_CHAT) },
-      testMode: MAX_TEST_MODE,
-      admin: { configured: Boolean(ADMIN_PW_HASH) }
-    });
-  }
-
-  if (req.method === 'GET' && url.startsWith('/api/orders')) {
-    if (!ADMIN_TOKEN) return send(res, 404, { ok: false });
-    const token = new URL(req.url, 'http://x').searchParams.get('token');
-    if (token !== ADMIN_TOKEN) return send(res, 403, { ok: false });
-    try {
-      const raw = fs.readFileSync(LOG_FILE, 'utf8').trim().split('\n').filter(Boolean);
-      const last = raw.slice(-50).map(l => JSON.parse(l));
-      return send(res, 200, { ok: true, count: raw.length, last });
-    } catch (e) { return send(res, 200, { ok: true, count: 0, last: [] }); }
-  }
+  /* подробности о каналах (MAX/VK/SMS/TG) наружу не отдаём — только «жив ли сервер» */
+  if (req.method === 'GET' && url === '/api/health') return send(res, 200, { ok: true });
 
   if (req.method === 'GET' || req.method === 'HEAD') return serveStatic(req, res, url);
   send(res, 405, 'Method not allowed');
 });
+
+/* анти-слоулорис и защита от «зависших» соединений */
+server.headersTimeout = 30 * 1000;
+server.requestTimeout = 60 * 1000;
+server.keepAliveTimeout = 65 * 1000;
 
 server.listen(PORT, HOST, () => {
   console.log(`Сказка Востока: http://localhost:${PORT}`);

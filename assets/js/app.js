@@ -147,6 +147,8 @@ if (window.__MENU_DATA__) {
   if (Array.isArray(window.__MENU_DATA__.cats) && window.__MENU_DATA__.cats.length) CATS = window.__MENU_DATA__.cats;
   if (Array.isArray(window.__MENU_DATA__.items)) MENU = window.__MENU_DATA__.items;
 }
+CATS = (CATS || []).filter(c => c && c.id && c.label);
+MENU = (MENU || []).filter(i => i && typeof i === 'object' && i.id && i.name);
 
 /* --------------------------- УТИЛИТЫ -------------------------------- */
 const $  = (s, r = document) => r.querySelector(s);
@@ -154,6 +156,10 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const money = n => n.toLocaleString('ru-RU').replace(/\u00A0/g, ' ') + ' ₽';
 const priceText = i => i.price2 ? `${i.price} / ${i.price2} ₽` : money(i.price);
 const byId = id => MENU.find(i => i.id === id);
+/* экранирование текста из меню (его правят в /admin) перед вставкой в HTML */
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+/* путь к фото — только из безопасного имени файла */
+const photo = i => (i && typeof i.img === 'string' && /^[a-zA-Z0-9_-]+$/.test(i.img)) ? 'assets/img/menu/' + i.img + '.webp' : '';
 
 function toast(text) {
   const t = $('#toast');
@@ -169,7 +175,7 @@ let activeCat = 'az';
 function renderTabs() {
   const wrap = $('#tabs');
   wrap.innerHTML = CATS.map(c =>
-    `<button class="tab${c.id === activeCat ? ' is-active' : ''}" role="tab" aria-selected="${c.id === activeCat}" data-cat="${c.id}">${c.label}</button>`
+    `<button class="tab${c.id === activeCat ? ' is-active' : ''}" role="tab" aria-selected="${c.id === activeCat}" data-cat="${esc(c.id)}">${esc(c.label)}</button>`
   ).join('');
 }
 
@@ -177,17 +183,17 @@ function cardHTML(i) {
   return `
     <article class="card">
       <div class="card__img">
-        <img src="assets/img/menu/${i.img}.webp" alt="${i.name}" loading="lazy" width="720" height="960">
-        ${i.badge ? `<span class="card__badge">${i.badge}</span>` : ''}
-        <button class="card__add" data-add="${i.id}" aria-label="Добавить «${i.name}» в заказ">
+        <img src="${photo(i)}" alt="${esc(i.name)}" loading="lazy" width="720" height="960">
+        ${i.badge ? `<span class="card__badge">${esc(i.badge)}</span>` : ''}
+        <button class="card__add" data-add="${esc(i.id)}" aria-label="Добавить «${esc(i.name)}» в заказ">
           <svg class="ic"><use href="#i-plus"/></svg>
         </button>
       </div>
-      <h3 class="card__name">${i.name}</h3>
-      <p class="card__desc">${i.desc || ''}</p>
+      <h3 class="card__name">${esc(i.name)}</h3>
+      <p class="card__desc">${esc(i.desc || '')}</p>
       <div class="card__foot">
         <span class="card__price">${priceText(i)}</span>
-        ${i.weight ? `<span class="card__weight">${i.weight}</span>` : ''}
+        ${i.weight ? `<span class="card__weight">${esc(i.weight)}</span>` : ''}
       </div>
     </article>`;
 }
@@ -196,12 +202,12 @@ function rowHTML(i) {
   return `
     <div class="m-row">
       <div class="m-row__main">
-        <div class="m-row__name">${i.name}${i.desc ? `<span class="m-row__desc">${i.desc}</span>` : ''}</div>
+        <div class="m-row__name">${esc(i.name)}${i.desc ? `<span class="m-row__desc">${esc(i.desc)}</span>` : ''}</div>
       </div>
       <div class="m-row__meta">
-        ${i.weight ? `<span class="m-row__weight">${i.weight}</span>` : ''}
+        ${i.weight ? `<span class="m-row__weight">${esc(i.weight)}</span>` : ''}
         <b class="m-row__price">${priceText(i)}</b>
-        <button class="m-row__add" data-add="${i.id}" aria-label="Добавить «${i.name}» в заказ">
+        <button class="m-row__add" data-add="${esc(i.id)}" aria-label="Добавить «${esc(i.name)}» в заказ">
           <svg class="ic"><use href="#i-plus"/></svg>
         </button>
       </div>
@@ -211,8 +217,8 @@ function rowHTML(i) {
 function renderDishes() {
   const wrap = $('#dishes');
   const items = MENU.filter(i => i.cat === activeCat && !i.hidden);
-  let withPhoto = items.filter(i => i.img);
-  let rest = items.filter(i => !i.img);
+  let withPhoto = items.filter(i => photo(i));
+  let rest = items.filter(i => !photo(i));
 
   // если фотографий в категории мало — не растягиваем одинокую карточку, показываем компактный список с миниатюрами
   if (withPhoto.length < 2) { rest = items; withPhoto = []; }
@@ -280,23 +286,23 @@ function renderCart() {
 
   body.innerHTML = entries.map(([id, q]) => {
     const it = byId(id);
-    const thumb = it.img
-      ? `<img src="assets/img/menu/${it.img}.webp" alt="">`
-      : `<span class="cart-item__ph">${it.name.trim()[0]}</span>`;
+    const thumb = photo(it)
+      ? `<img src="${photo(it)}" alt="">`
+      : `<span class="cart-item__ph">${esc((it.name || '').trim()[0] || '·')}</span>`;
     return `<div class="cart-item">
       <div class="cart-item__img">${thumb}</div>
       <div class="cart-item__main">
-        <div class="cart-item__name">${it.name}</div>
-        <div class="cart-item__sub">${it.weight || ''}${it.weight ? ' · ' : ''}${priceText(it)}</div>
+        <div class="cart-item__name">${esc(it.name)}</div>
+        <div class="cart-item__sub">${it.weight ? esc(it.weight) + ' · ' : ''}${priceText(it)}</div>
         <div class="cart-item__row">
           <div class="qty">
-            <button data-dec="${id}" aria-label="Убрать одну порцию">−</button>
+            <button data-dec="${esc(id)}" aria-label="Убрать одну порцию">−</button>
             <span>${q}</span>
-            <button data-inc="${id}" aria-label="Добавить порцию">+</button>
+            <button data-inc="${esc(id)}" aria-label="Добавить порцию">+</button>
           </div>
           <div style="display:flex;align-items:center;gap:12px">
             <span class="cart-item__price">${money(it.price * q)}</span>
-            <button class="cart-item__del" data-del="${id}">убрать</button>
+            <button class="cart-item__del" data-del="${esc(id)}">убрать</button>
           </div>
         </div>
       </div>

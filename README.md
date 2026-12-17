@@ -106,6 +106,53 @@ assets/img/favicon.svg
   отдавался по прямой ссылке — закрыто).
 - Картинки блюд админка не меняет: `img` берётся из прежней версии по `id`.
 
+## Безопасность (аудит 17.12.2026)
+
+### Что закрыто
+
+- **Утечка служебных файлов.** Список запретов обходился через `//`: `//data/orders.jsonl`
+  (телефоны гостей), `//data/admin.json` (хеш пароля), `//server.js` отдавались по прямой
+  ссылке. Теперь `serveStatic` работает по **белому списку** (`publicPath`: decode →
+  нормализация → схлопывает `//`, `.` и `..`; отдаются только `index.html`, `robots.txt`,
+  `sitemap.xml`, `site.webmanifest`, `yandex_*.html`, `/assets/*`, `/admin/*`).
+- **XSS через меню** (меню правят в `/admin`): `app.js` вставлял `name/desc/weight/badge`
+  в `innerHTML` как есть. Добавлены `esc()` для всех текстовых полей и `photo()` —
+  имя файла картинки только `[a-zA-Z0-9_-]`. В JSON-LD и `/api/menu.js` символ `<`
+  экранируется как `\u003c`.
+- **Старые `POST /api/order` и `/api/booking`** (не используются с перехода на телефон)
+  писали в `data/orders.jsonl` без авторизации — спам/DoS. Теперь отвечают `410 Gone`;
+  включаются только `ENABLE_LEGACY_ORDER_API=1` в окружении.
+- **`/api/health`** раскрывал состав каналов/токенов — теперь только `{"ok":true}`.
+  **`/api/orders?token=`** удалён.
+- **Лимит попыток входа** считался по первому `X-Forwarded-For` (подделывается клиентом) —
+  теперь по `X-Real-IP` (ставит nginx), из XFF берётся последний адрес.
+- **Заголовки** (nginx): CSP `default-src 'self'; script-src 'self'` (inline-JS нет:
+  `window.__MENU_DATA__` отдаётся скриптом `/api/menu.js`), `style-src` — с
+  `'unsafe-inline'` (inline-стили) и `https://fonts.googleapis.com`, HSTS 1 год,
+  `X-Frame-Options: DENY`, `Permissions-Policy`. Inline JS/CSS админки вынесены в
+  `/admin/admin.js` и `/admin/admin.css`, чтобы CSP был строгим.
+- **systemd** (`skazka-vostoka.service`): `ProtectSystem=strict` (запись только в `data/`),
+  `ProtectHome`, `PrivateDevices`, `RestrictAddressFamilies`, `SystemCallFilter=@system-service`,
+  пустой `CapabilityBoundingSet`, `MemoryMax=512M`.
+- **Node**: таймауты `headersTimeout 30s` / `requestTimeout 60s`, в nginx
+  `client_max_body_size 1m`.
+
+### Проверено снаружи
+
+TLS 1.2/1.3 (1.0/1.1 отклоняются), сертификат до 10.03.2027; SSH — только по ключу
+(`PasswordAuthentication no`), `PermitRootLogin without-password`, `MaxAuthTries 3`;
+ufw active (22/80/443/53/10086), fail2ban (sshd, sfx-login, sfx-badbots); методы кроме
+GET/HEAD и нужных POST → 405; вход в `/admin`: 8 неверных попыток → 429, в т.ч. при
+подмене `X-Forwarded-For`; `//data/*`, `/server.js`, `/.env*`, `/tools/*`, `/README.md`
+→ 404; XSS-строка в названии блюда отображается текстом (`window.__xss` не срабатывает).
+
+### На заметку владельцу сервера
+
+- 1Panel слушает `0.0.0.0:10086` и порт открыт в ufw; сейчас он отвечает
+  «Access Temporarily Unavailable» (включён защищённый вход). Лучше закрыть порт для
+  всех и ходить в панель через SSH-туннель.
+- Порт hermes 8644 слушает `0.0.0.0`, но в ufw не открыт (снаружи недоступен).
+
 ## Как это работает сейчас
 
 - **Заказ — только по телефону** (так попросил хозяин кафе). Корзина (`localStorage`, ключ `sv_cart_v1`)
