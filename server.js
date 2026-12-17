@@ -1,12 +1,16 @@
 /**
- * «Сказка Востока» — сервер сайта и приём заказов в MAX.
+ * «Сказка Востока» — сервер сайта кафе (Тула, Льва Толстого, 82).
  *
  * Что делает:
- *   • отдаёт статику сайта (index.html + assets);
- *   • принимает POST /api/order и /api/booking и отправляет их боту MAX
- *     (https://platform-api2.max.ru/messages?user_id=...), то есть заказ уходит
- *     с сервера, а не через мессенджер гостя;
- *   • каждую заявку пишет в data/orders.jsonl — на случай, если MAX недоступен.
+ *   • отдаёт статику сайта (index.html + assets), главную — с внедрённым меню
+ *     из data/menu.json (window.__MENU_DATA__ + JSON-LD hasMenu);
+ *   • публичное API меню: GET /api/menu;
+ *   • админка /admin (admin/index.html): вход по паролю ≥ 10 символов, сессия
+ *     в подписанной cookie sv_admin (12 ч), правка меню и цен (PUT /api/admin/menu),
+ *     смена пароля (POST /api/admin/password). Пароль — scrypt-хеш в data/admin.json;
+ *   • заказы и бронь с сайта идут ТОЛЬКО по телефону — /api/order и /api/booking
+ *     оставлены как запасной канал (уведомления в MAX/ВК/SMS/TG), со страницы
+ *     не вызываются.
  *
  * Запуск:  node server.js        (порт по умолчанию 8080)
  * Переменные окружения — см. .env.example
@@ -61,6 +65,9 @@ const TG_CHAT = (process.env.TG_CHAT_ID || '').trim();
 
 const DATA_DIR = path.join(ROOT, 'data');
 const LOG_FILE = path.join(DATA_DIR, 'orders.jsonl');
+const MENU_FILE = path.join(DATA_DIR, 'menu.json');          // редактируемое меню (админка)
+const MENU_BACKUP = path.join(DATA_DIR, 'menu.backup.json'); // копия перед каждым сохранением
+const ADMIN_FILE = path.join(DATA_DIR, 'admin.json');        // хеш пароля админки
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -388,8 +395,22 @@ async function handleBooking(req, res) {
 function serveStatic(req, res, urlPath) {
   let rel = decodeURIComponent(urlPath.split('?')[0]);
   if (rel === '/' || rel === '') rel = '/index.html';
+  if (rel === '/admin' || rel === '/admin/') rel = '/admin/index.html';
+
+  /* наружу не отдаём служебное: данные заказов, пароли, конфиг, git, скрипты, документацию */
+  const low = rel.toLowerCase();
+  if (rel.includes('..') || low.startsWith('/data') || low.includes('/.env') || rel.startsWith('/.') ||
+      low.startsWith('/tools') || low.startsWith('/deploy') || low.startsWith('/certs') ||
+      low === '/server.js' || low === '/package.json' || low === '/package-lock.json' ||
+      low === '/readme.md' || low === '/.env.example' || low.startsWith('/.git')) {
+    return send(res, 404, 'Not found');
+  }
+
   const file = path.normalize(path.join(ROOT, rel));
   if (!file.startsWith(ROOT)) return send(res, 403, 'Forbidden');
+
+  /* главная отдаётся с внедрённым меню (window.__MENU_DATA__ + JSON-LD) */
+  if (rel === '/index.html') return serveIndex(res, file);
 
   fs.stat(file, (err, st) => {
     if (err || !st.isFile()) {
@@ -402,9 +423,260 @@ function serveStatic(req, res, urlPath) {
     const cache = /\.(webp|png|jpg|jpeg|svg|css|js|woff2)$/.test(ext)
       ? 'public, max-age=604800'
       : 'no-cache';
-    res.writeHead(200, { 'Content-Type': type, 'Cache-Control': cache, 'Content-Length': st.size });
+    const headers = { 'Content-Type': type, 'Cache-Control': cache, 'Content-Length': st.size };
+    if (rel.startsWith('/admin')) headers['X-Robots-Tag'] = 'noindex, nofollow';
+    res.writeHead(200, headers);
     fs.createReadStream(file).pipe(res);
   });
+}
+
+
+/* ============================ МЕНЮ + АДМИНКА ============================ */
+/*
+   Меню хранится в data/menu.json и правится со страницы /admin.
+   Вход по паролю (≥ 10 символов). Пароль не хранится в открытом виде:
+   в data/admin.json лежит scrypt-хеш. Сессия — подписанная HMAC cookie
+   на 12 часов, ключ подписи выводится из хеша пароля, поэтому смена
+   пароля сразу обнуляет все входы.
+*/
+
+const COOKIE_NAME = 'sv_admin';
+const SESSION_TTL_MIN = 12 * 60;
+const PW_MIN = 10;
+
+let ADMIN_PW_HASH = '';
+(() => {
+  try {
+    const a = JSON.parse(fs.readFileSync(ADMIN_FILE, 'utf8'));
+    if (a && typeof a.passwordHash === 'string' && a.passwordHash.startsWith('scrypt$')) ADMIN_PW_HASH = a.passwordHash;
+  } catch (e) {}
+  if (!ADMIN_PW_HASH) console.warn('[admin] пароль не задан — сделайте data/admin.json (см. README)');
+})();
+
+function hashPassword(pw) {
+  const salt = crypto.randomBytes(16);
+  const hash = crypto.scryptSync(String(pw), salt, 64);
+  return 'scrypt$' + salt.toString('hex') + '$' + hash.toString('hex');
+}
+
+function verifyPassword(pw) {
+  if (!ADMIN_PW_HASH) return false;
+  const parts = ADMIN_PW_HASH.split('$');
+  if (parts.length !== 3) return false;
+  const salt = Buffer.from(parts[1], 'hex');
+  const expect = Buffer.from(parts[2], 'hex');
+  let got;
+  try { got = crypto.scryptSync(String(pw), salt, expect.length); } catch (e) { return false; }
+  return got.length === expect.length && crypto.timingSafeEqual(got, expect);
+}
+
+function savePassword(pw) {
+  ADMIN_PW_HASH = hashPassword(pw);
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  const tmp = ADMIN_FILE + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify({ passwordHash: ADMIN_PW_HASH, updatedAt: new Date().toISOString() }, null, 2) + '\n', { mode: 0o600 });
+  fs.renameSync(tmp, ADMIN_FILE);
+}
+
+function sessionKey() {
+  return crypto.createHash('sha256').update(ADMIN_PW_HASH + '|sv-admin-session').digest();
+}
+
+function makeToken() {
+  const exp = String(Date.now() + SESSION_TTL_MIN * 60 * 1000);
+  const sig = crypto.createHmac('sha256', sessionKey()).update(exp).digest('hex');
+  return exp + '.' + sig;
+}
+
+function cookieHeader(value, maxAge) {
+  return COOKIE_NAME + '=' + value + '; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=' + maxAge;
+}
+
+function parseCookies(req) {
+  const out = {};
+  String(req.headers.cookie || '').split(';').forEach(part => {
+    const i = part.indexOf('=');
+    if (i > 0) {
+      try { out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim()); } catch (e) {}
+    }
+  });
+  return out;
+}
+
+function isAdmin(req) {
+  if (!ADMIN_PW_HASH) return false;
+  const c = parseCookies(req)[COOKIE_NAME];
+  if (!c) return false;
+  const dot = c.lastIndexOf('.');
+  if (dot < 1) return false;
+  const exp = c.slice(0, dot), sig = c.slice(dot + 1);
+  const want = crypto.createHmac('sha256', sessionKey()).update(exp).digest('hex');
+  if (sig.length !== want.length) return false;
+  try {
+    if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(want))) return false;
+  } catch (e) { return false; }
+  return Number(exp) > Date.now();
+}
+
+function clientIp(req) {
+  return String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || (req.socket && req.socket.remoteAddress) || '';
+}
+
+/* защита от перебора пароля: 8 попыток за 10 минут → пауза 15 минут */
+const loginFails = new Map();
+function tooManyAttempts(ip) {
+  const r = loginFails.get(ip);
+  if (!r) return false;
+  if (r.until < Date.now()) { loginFails.delete(ip); return false; }
+  return r.n >= 8;
+}
+function noteFail(ip) {
+  const now = Date.now();
+  const r = loginFails.get(ip) || { n: 0, until: now + 10 * 60 * 1000 };
+  r.n += 1;
+  if (r.n >= 8) r.until = now + 15 * 60 * 1000;
+  loginFails.set(ip, r);
+  if (loginFails.size > 5000) loginFails.clear();
+}
+
+/* ---------------------------- меню: чтение/запись ----------------------- */
+
+function loadMenu() {
+  try {
+    const m = JSON.parse(fs.readFileSync(MENU_FILE, 'utf8'));
+    if (m && Array.isArray(m.cats) && Array.isArray(m.items)) return m;
+  } catch (e) {}
+  return null;
+}
+
+function publicMenu(menu) {
+  return { cats: menu.cats, items: menu.items.filter(i => !i.hidden) };
+}
+
+/* Проверка и нормализация позиций, пришедших из админки.
+   Картинки и бейджи из запроса не принимаем — только берём из прежней версии по id. */
+function sanitizeItems(input, cats, prevItems) {
+  if (!Array.isArray(input)) throw new Error('items');
+  if (!input.length) throw new Error('empty');
+  if (input.length > 400) throw new Error('too_many');
+  const catIds = new Set(cats.map(c => c.id));
+  const prev = new Map((prevItems || []).map(i => [i.id, i]));
+  const seen = new Set();
+  const out = [];
+  for (const raw of input) {
+    if (!raw || typeof raw !== 'object') continue;
+    let id = String(raw.id == null ? '' : raw.id).toLowerCase().replace(/[^a-z0-9_-]/g, '-').replace(/-+/g, '-').slice(0, 60);
+    if (!id || seen.has(id)) id = 'd-' + crypto.randomBytes(4).toString('hex');
+    seen.add(id);
+    const name = clean(raw.name, 120);
+    if (!name) throw new Error('name_required');
+    const price = Math.max(0, Math.min(100000, Math.round(Number(raw.price) || 0)));
+    const item = { id, cat: catIds.has(raw.cat) ? raw.cat : cats[0].id, name, price };
+    const w = clean(raw.weight, 40);
+    if (w) item.weight = w;
+    const d = clean(raw.desc, 500);
+    if (d) item.desc = d;
+    const p2 = Math.round(Number(raw.price2) || 0);
+    if (p2 > 0) item.price2 = Math.min(100000, p2);
+    const old = prev.get(id);
+    if (old && old.img && /^[a-zA-Z0-9_-]+$/.test(old.img)) item.img = old.img;
+    if (old && old.badge) item.badge = clean(old.badge, 24);
+    if (raw.hidden === true) item.hidden = true;
+    out.push(item);
+  }
+  if (!out.length) throw new Error('empty');
+  return out;
+}
+
+function saveMenu(items) {
+  const cur = loadMenu();
+  if (!cur) throw new Error('no_menu');
+  const next = { cats: cur.cats, items, updatedAt: new Date().toISOString() };
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  try { fs.copyFileSync(MENU_FILE, MENU_BACKUP); } catch (e) {}
+  const tmp = MENU_FILE + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify(next, null, 2) + '\n', 'utf8');
+  fs.renameSync(tmp, MENU_FILE);
+  return next;
+}
+
+/* JSON-LD: берём статический блок из index.html и подменяем hasMenu свежим меню */
+function applyMenuLd(html, menu) {
+  const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  if (!m) return html;
+  try {
+    const ld = JSON.parse(m[1]);
+    ld.hasMenu = ld.hasMenu || { '@type': 'Menu', name: 'Меню кафе «Сказка Востока»', url: 'https://skazka-vostoka.bar/#menu', inLanguage: 'ru' };
+    ld.hasMenu.hasMenuSection = menu.cats.map(c => ({
+      '@type': 'MenuSection',
+      name: c.label,
+      hasMenuItem: menu.items.filter(i => i.cat === c.id && !i.hidden).map(i => ({
+        '@type': 'MenuItem',
+        name: i.name,
+        offers: { '@type': 'Offer', price: String(i.price), priceCurrency: 'RUB' }
+      }))
+    }));
+    return html.replace(m[0], () => '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>');
+  } catch (e) { return html; }
+}
+
+/* index.html отдаём с внедрённым меню: окно __MENU_DATA__ + свежий JSON-LD */
+function serveIndex(res, file) {
+  let html;
+  try { html = fs.readFileSync(file, 'utf8'); } catch (e) { return send(res, 500, 'index read error'); }
+  const menu = loadMenu();
+  if (menu) {
+    const data = JSON.stringify(publicMenu(menu)).replace(/</g, '\\u003c');
+    html = html.replace('<script src="assets/js/app.js', () => '<script>window.__MENU_DATA__=' + data + ';</script>\n<script src="assets/js/app.js');
+    html = applyMenuLd(html, menu);
+  }
+  const buf = Buffer.from(html, 'utf8');
+  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'Content-Length': buf.length });
+  res.end(buf);
+}
+
+/* ------------------------------ обработчики ----------------------------- */
+
+async function adminLogin(req, res) {
+  const ip = clientIp(req);
+  if (tooManyAttempts(ip)) return send(res, 429, { ok: false, error: 'too_many' });
+  let body;
+  try { body = await readBody(req, 4 * 1024); } catch (e) { return send(res, 400, { ok: false }); }
+  if (!ADMIN_PW_HASH) return send(res, 503, { ok: false, error: 'not_configured' });
+  const pw = String(body.password == null ? '' : body.password);
+  if (!pw || !verifyPassword(pw)) {
+    noteFail(ip);
+    await new Promise(r => setTimeout(r, 350));
+    return send(res, 401, { ok: false, error: 'bad_password' });
+  }
+  loginFails.delete(ip);
+  return send(res, 200, { ok: true }, { 'Set-Cookie': cookieHeader(makeToken(), SESSION_TTL_MIN * 60) });
+}
+
+async function adminSaveMenu(req, res) {
+  if (!isAdmin(req)) return send(res, 401, { ok: false, error: 'auth' });
+  let body;
+  try { body = await readBody(req, 512 * 1024); } catch (e) { return send(res, 400, { ok: false, error: e.message }); }
+  const cur = loadMenu();
+  if (!cur) return send(res, 500, { ok: false, error: 'no_menu' });
+  let items;
+  try { items = sanitizeItems(body.items, cur.cats, cur.items); }
+  catch (e) { return send(res, 400, { ok: false, error: e.message }); }
+  try { const next = saveMenu(items); return send(res, 200, { ok: true, updatedAt: next.updatedAt, count: next.items.length }); }
+  catch (e) { console.error('[menu save]', e.message); return send(res, 500, { ok: false, error: 'write_failed' }); }
+}
+
+async function adminChangePassword(req, res) {
+  if (!isAdmin(req)) return send(res, 401, { ok: false });
+  let body;
+  try { body = await readBody(req, 4 * 1024); } catch (e) { return send(res, 400, { ok: false }); }
+  const cur = String(body.current == null ? '' : body.current);
+  const next = String(body.next == null ? '' : body.next);
+  if (!verifyPassword(cur)) return send(res, 403, { ok: false, error: 'bad_current' });
+  if (next.length < PW_MIN) return send(res, 400, { ok: false, error: 'too_short', min: PW_MIN });
+  if (next.length > 128) return send(res, 400, { ok: false, error: 'too_long' });
+  savePassword(next);
+  return send(res, 200, { ok: true }, { 'Set-Cookie': cookieHeader(makeToken(), SESSION_TTL_MIN * 60) });
 }
 
 /* ------------------------------- сервер -------------------------------- */
@@ -412,8 +684,34 @@ function serveStatic(req, res, urlPath) {
 const server = http.createServer((req, res) => {
   const url = req.url || '/';
 
+  const path0 = url.split('?')[0];
+
   if (req.method === 'POST' && url === '/api/order') return handleOrder(req, res);
   if (req.method === 'POST' && url === '/api/booking') return handleBooking(req, res);
+
+  /* ---- публичное меню ---- */
+  if (req.method === 'GET' && path0 === '/api/menu') {
+    const m = loadMenu();
+    if (!m) return send(res, 404, { ok: false, error: 'no_menu' });
+    return send(res, 200, Object.assign({ ok: true }, publicMenu(m), { updatedAt: m.updatedAt || null }));
+  }
+
+  /* ---- админка (пароль ≥ 10 символов) ---- */
+  if (path0 === '/api/admin/login' && req.method === 'POST') return adminLogin(req, res);
+  if (path0 === '/api/admin/logout' && req.method === 'POST') {
+    return send(res, 200, { ok: true }, { 'Set-Cookie': cookieHeader('', 0) });
+  }
+  if (path0 === '/api/admin/session' && req.method === 'GET') {
+    return send(res, 200, { ok: true, authed: isAdmin(req), configured: Boolean(ADMIN_PW_HASH) });
+  }
+  if (path0 === '/api/admin/menu' && req.method === 'GET') {
+    if (!isAdmin(req)) return send(res, 401, { ok: false, error: 'auth' });
+    const m = loadMenu();
+    if (!m) return send(res, 500, { ok: false, error: 'no_menu' });
+    return send(res, 200, { ok: true, cats: m.cats, items: m.items, updatedAt: m.updatedAt || null });
+  }
+  if (path0 === '/api/admin/menu' && req.method === 'PUT') return adminSaveMenu(req, res);
+  if (path0 === '/api/admin/password' && req.method === 'POST') return adminChangePassword(req, res);
 
   if (req.method === 'GET' && url === '/api/health') {
     return send(res, 200, {
@@ -427,7 +725,8 @@ const server = http.createServer((req, res) => {
       vk: { configured: Boolean(VK_TOKEN && VK_PEER_IDS.length), peers: VK_PEER_IDS.length },
       sms: { configured: Boolean(SMSRU_API_ID && SMSRU_TO.length), recipients: SMSRU_TO.length },
       tg: { configured: Boolean(TG_TOKEN && TG_CHAT) },
-      testMode: MAX_TEST_MODE
+      testMode: MAX_TEST_MODE,
+      admin: { configured: Boolean(ADMIN_PW_HASH) }
     });
   }
 

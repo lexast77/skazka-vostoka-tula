@@ -7,7 +7,7 @@ const PHONE = '+79056216277';
 const PHONE_PRETTY = '+7 905 621-62-77';
 
 /* ------------------------------ МЕНЮ ---------------------------------- */
-const CATS = [
+let CATS = [
   { id: 'az',        label: 'Азербайджанская кухня' },
   { id: 'mangal',    label: 'Мангал' },
   { id: 'zak',       label: 'Закуски и салаты' },
@@ -18,7 +18,7 @@ const CATS = [
   { id: 'sweet',     label: 'Десерты' }
 ];
 
-const MENU = [
+let MENU = [
   { id:"cezar-s-kuricey", cat:"zak", name:"Цезарь с курицей", weight:"200 гр", price:500, img:"cezar-s-kuricey" },
   { id:"cezar-s-krevetkami", cat:"zak", name:"Цезарь с креветками", weight:"200 гр", price:650, desc:"Салат «Айсберг», креветки, белый хлеб, пармезан, чеснок, оливковое масло, лимонный сок", img:"cezar-s-krevetkami" },
   { id:"salat-vepaly", cat:"zak", name:"Салат вепалы", weight:"200 гр", price:500, desc:"Филе куриное, чернослив, огурцы, яйцо куриное, майонез, орех греческий", img:"salat-vepaly" },
@@ -140,6 +140,14 @@ const MENU = [
   { id:"sadzh-iz-kuricy", cat:"az", name:"Садж из курицы", weight:"4 персоны", price:2500, desc:"Курица, картошка, лук, помидор, грибы, перец острый, перец болгарский, баклажан, лаваш тонкий", img:"sadzh-iz-kuricy" }
 ];
 
+/* Меню приходит с сервера (window.__MENU_DATA__ — его подставляет server.js
+   из data/menu.json, который правит бармен в /admin). Массивы выше — запасные,
+   на случай статической отдачи без сервера. */
+if (window.__MENU_DATA__) {
+  if (Array.isArray(window.__MENU_DATA__.cats) && window.__MENU_DATA__.cats.length) CATS = window.__MENU_DATA__.cats;
+  if (Array.isArray(window.__MENU_DATA__.items)) MENU = window.__MENU_DATA__.items;
+}
+
 /* --------------------------- УТИЛИТЫ -------------------------------- */
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -202,7 +210,7 @@ function rowHTML(i) {
 
 function renderDishes() {
   const wrap = $('#dishes');
-  const items = MENU.filter(i => i.cat === activeCat);
+  const items = MENU.filter(i => i.cat === activeCat && !i.hidden);
   let withPhoto = items.filter(i => i.img);
   let rest = items.filter(i => !i.img);
 
@@ -418,6 +426,7 @@ const io = new IntersectionObserver(entries => {
 $$('[data-reveal]').forEach(el => io.observe(el));
 
 /* ------------------------------ СТАРТ ------------------------------- */
+Object.keys(cart).forEach(id => { const it = byId(id); if (!it || it.hidden) delete cart[id]; });
 renderTabs();
 renderDishes();
 renderCart();

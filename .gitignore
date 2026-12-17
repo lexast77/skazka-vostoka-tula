@@ -1,6 +1,7 @@
 _preview/
 .netlify/
 *.log
-data/
+data/*
+!data/menu.json
 .env
 node_modules/
